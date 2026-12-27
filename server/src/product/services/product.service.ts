@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { ApiResponseDto } from '../../common/dto/api-response.dto';
 
 import { CreateProductDto } from '../dto/product.request';
@@ -19,6 +19,33 @@ export class ProductService {
       success: true,
       error: false,
       message: 'Product created successfully',
+      data: this.toProductResponse(product),
+    };
+  }
+
+  async findAll(): Promise<ApiResponseDto<ProductResponseDto[]>> {
+    const products: ProductDocument[] = await this.productRepository.find();
+
+    return {
+      success: true,
+      error: false,
+      message: 'Products retrieved successfully',
+      data: products.map((product) => this.toProductResponse(product)),
+    };
+  }
+
+  async delete(id: string): Promise<ApiResponseDto<ProductResponseDto>> {
+    const product: ProductDocument | null =
+      await this.productRepository.findOneAndDelete({ _id: id });
+
+    if (!product) {
+      throw new NotFoundException('Product not found');
+    }
+
+    return {
+      success: true,
+      error: false,
+      message: 'Product deleted successfully',
       data: this.toProductResponse(product),
     };
   }

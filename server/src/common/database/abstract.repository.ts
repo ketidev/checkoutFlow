@@ -46,8 +46,8 @@ export abstract class AbstractRepository<TDocument extends AbstractDocument> {
     return document;
   }
 
-  async find(filterQuery: QueryFilter<TDocument>): Promise<TDocument[]> {
-    return this.model.find(filterQuery).lean<TDocument[]>(true);
+  async find(): Promise<TDocument[]> {
+    return this.model.find().lean<TDocument[]>(true);
   }
 
   async findOneAndDelete(
