@@ -48,7 +48,7 @@ export class OrderService {
           0,
         );
 
-        const order = await this.orderRepository.create(
+        const order = await this.orderRepository.createAndPopulate(
           { products, total },
           session,
         );

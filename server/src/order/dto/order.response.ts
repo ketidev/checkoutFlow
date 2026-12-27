@@ -1,6 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { ProductResponseDto } from 'src/product/dto/product.response';
+import { ProductDocument } from 'src/product/schemas/product-schema';
 import { OrderStatus } from '../enums/order.enum';
+import { OrderDocument } from '../schemas/order.schema';
 
 export class OrderedProductDto extends ProductResponseDto {
   @ApiProperty({ example: 2 })
@@ -24,5 +26,11 @@ export class OrdersResponseDto {
     enum: OrderStatus,
     example: OrderStatus.PENDING,
   })
-  status!: OrderStatus;
+  status?: OrderStatus;
 }
+
+export type PopulatedOrder = Omit<OrderDocument, 'products'> & {
+  products: (Omit<OrderDocument['products'][number], 'productId'> & {
+    productId: ProductDocument;
+  })[];
+};

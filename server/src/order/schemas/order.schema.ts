@@ -53,9 +53,9 @@ export class OrderDocument extends AbstractDocument {
     type: String,
     enum: OrderStatus,
     default: OrderStatus.PENDING,
-    required: true,
+    required: false,
   })
-  status!: OrderStatus;
+  status?: OrderStatus;
 }
 
 export const OrderSchema = SchemaFactory.createForClass(OrderDocument);
