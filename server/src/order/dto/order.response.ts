@@ -1,21 +1,21 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { ProductResponseDto } from 'src/product/dto/product.response';
 
-export class OrderResponseDto {
-  @ApiProperty({
-    example: '695000000000000000000010',
-    description: 'Order ID',
-  })
+export class OrderedProductDto extends ProductResponseDto {
+  @ApiProperty({ example: 2 })
+  quantity!: number;
+
+  @ApiProperty({ example: 1999.98 })
+  subTotal!: number;
+}
+
+export class OrdersResponseDto {
+  @ApiProperty()
   id!: string;
 
-  @ApiProperty({
-    example: '695000000000000000000001',
-    description: 'Product ID',
-  })
-  productId!: string;
+  @ApiProperty({ type: [OrderedProductDto] })
+  products!: OrderedProductDto[];
 
-  @ApiProperty({
-    example: 1999.98,
-    description: 'Order total',
-  })
+  @ApiProperty({ example: 3799.96 })
   total!: number;
 }

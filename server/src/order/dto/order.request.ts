@@ -1,20 +1,28 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsMongoId, IsNotEmpty, IsNumber, IsPositive } from 'class-validator';
+import { Type } from 'class-transformer';
+import {
+  IsArray,
+  IsInt,
+  IsMongoId,
+  Min,
+  ValidateNested,
+} from 'class-validator';
 
-export class CreateOrderRequestDto {
-  @ApiProperty({
-    example: '695000000000000000000001',
-    description: 'Product ID',
-  })
+export class CreateOrderProductDto {
+  @ApiProperty({ example: '6b3142fd73aecd14dcd7b1a4' })
   @IsMongoId()
-  @IsNotEmpty()
   productId!: string;
 
-  @ApiProperty({
-    example: 1999.98,
-    description: 'Order total',
-  })
-  @IsNumber({ maxDecimalPlaces: 2 })
-  @IsPositive()
-  total!: number;
+  @ApiProperty({ example: 2 })
+  @IsInt()
+  @Min(1)
+  quantity!: number;
+}
+
+export class CreateOrderRequestDto {
+  @ApiProperty({ type: [CreateOrderProductDto] })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => CreateOrderProductDto)
+  products!: CreateOrderProductDto[];
 }

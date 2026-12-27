@@ -11,7 +11,7 @@ import { ApiResponseDto } from 'src/common/dto/api-response.dto';
 import { ResponseFactory } from 'src/common/factories/response.factory';
 
 import { CreateOrderRequestDto } from '../dto/order.request';
-import { OrderResponseDto } from '../dto/order.response';
+import { OrdersResponseDto } from '../dto/order.response';
 import { OrderService } from '../services/order.service';
 
 @ApiTags('Orders')
@@ -25,11 +25,11 @@ export class OrderController {
   @ApiBody({ type: CreateOrderRequestDto })
   @ApiCreatedResponse({
     description: 'Order created successfully',
-    type: OrderResponseDto,
+    type: OrdersResponseDto,
   })
   async create(
     @Body() dto: CreateOrderRequestDto,
-  ): Promise<ApiResponseDto<OrderResponseDto>> {
+  ): Promise<ApiResponseDto<OrdersResponseDto>> {
     const order = await this.orderService.create(dto);
 
     return ResponseFactory.success(

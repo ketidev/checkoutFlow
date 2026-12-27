@@ -1,24 +1,59 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { Types } from 'mongoose';
 
+import { ProductRepository } from 'src/product/repositories/product.repository';
 import { CreateOrderRequestDto } from '../dto/order.request';
-import { OrderResponseDto } from '../dto/order.response';
+import { OrdersResponseDto } from '../dto/order.response';
 import { OrderRepository } from '../repositories/order.repository';
-import { OrderDocument } from '../schemas/order.schema';
 
 @Injectable()
 export class OrderService {
-  constructor(private readonly orderRepository: OrderRepository) {}
+  constructor(
+    private readonly orderRepository: OrderRepository,
+    private readonly productRepository: ProductRepository,
+  ) {}
 
-  async create(dto: CreateOrderRequestDto): Promise<OrderResponseDto> {
+  async create(dto: CreateOrderRequestDto): Promise<OrdersResponseDto> {
+    const products = await Promise.all(
+      dto.products.map(async (item) => {
+        const product = await this.productRepository.findOne({
+          _id: new Types.ObjectId(item.productId),
+        });
+
+        if (product.stock < item.quantity) {
+          throw new BadRequestException(
+            `Insufficient stock for product: ${product.title}`,
+          );
+        }
+
+        return {
+          productId: product._id,
+          quantity: item.quantity,
+          subTotal: product.price * item.quantity,
+        };
+      }),
+    );
+
+    const total = products.reduce((sum, product) => sum + product.subTotal, 0);
+
     const order = await this.orderRepository.create({
-      productId: new Types.ObjectId(dto.productId),
-      total: dto.total,
-    } as Omit<OrderDocument, '_id'>);
+      products,
+      total,
+    });
 
     return {
       id: order._id.toString(),
-      productId: order.productId.toString(),
+      products: order.products.map((item) => ({
+        id: item.productId._id.toString(),
+        title: item.productId.title,
+        description: item.productId.description,
+        category: item.productId.category,
+        price: item.productId.price,
+        stock: item.productId.stock,
+        thumbnail: item.productId.thumbnail,
+        quantity: item.quantity,
+        subTotal: item.subTotal,
+      })),
       total: order.total,
     };
   }

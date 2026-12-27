@@ -13,5 +13,6 @@ import { ProductService } from './services/product.service';
   ],
   controllers: [ProductController],
   providers: [ProductService, ProductRepository],
+  exports: [ProductRepository],
 })
 export class ProductModule {}
