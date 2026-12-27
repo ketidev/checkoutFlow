@@ -7,6 +7,8 @@ import { setupSwagger } from './config/swagger';
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
 
+  app.enableCors();
+
   app.useGlobalFilters(new GlobalExceptionFilter());
 
   app.useGlobalPipes(

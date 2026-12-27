@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Types } from 'mongoose';
 import { ProductResponseDto } from 'src/product/dto/product.response';
 import { ProductDocument } from 'src/product/schemas/product-schema';
 import { OrderStatus } from '../enums/order.enum';
@@ -33,4 +34,10 @@ export type PopulatedOrder = Omit<OrderDocument, 'products'> & {
   products: (Omit<OrderDocument['products'][number], 'productId'> & {
     productId: ProductDocument;
   })[];
+};
+
+export type OrderProductInput = {
+  productId: Types.ObjectId;
+  quantity: number;
+  subTotal: number;
 };

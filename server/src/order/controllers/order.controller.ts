@@ -12,12 +12,12 @@ import { ResponseFactory } from 'src/common/factories/response.factory';
 
 import { CreateOrderRequestDto } from '../dto/order.request';
 import { OrdersResponseDto } from '../dto/order.response';
-import { OrderService } from '../services/order.service';
+import { OrderFacade } from '../services/order.facade';
 
 @ApiTags('Orders')
 @Controller('orders')
 export class OrderController {
-  constructor(private readonly orderService: OrderService) {}
+  constructor(private readonly orderFacade: OrderFacade) {}
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
@@ -30,7 +30,7 @@ export class OrderController {
   async create(
     @Body() dto: CreateOrderRequestDto,
   ): Promise<ApiResponseDto<OrdersResponseDto>> {
-    const order = await this.orderService.create(dto);
+    const order = await this.orderFacade.create(dto);
 
     return ResponseFactory.success(
       ResponseMessage.CREATED,
