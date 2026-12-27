@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import { ClientSession, Connection, Types } from 'mongoose';
 
@@ -21,9 +25,7 @@ export class OrderService {
     const session = await this.connection.startSession();
 
     try {
-      let response!: OrdersResponseDto;
-
-      await session.withTransaction(async () => {
+      return await session.withTransaction(async () => {
         const products = await this.prepareOrderProducts(dto);
 
         await this.decreaseProductsStock(products, session);
@@ -35,16 +37,16 @@ export class OrderService {
           session,
         );
 
-        response = this.toOrderResponse(order);
+        return this.toOrderResponse(order);
       });
-
-      return response;
     } finally {
       await session.endSession();
     }
   }
 
-  private async prepareOrderProducts(dto: CreateOrderRequestDto) {
+  private async prepareOrderProducts(
+    dto: CreateOrderRequestDto,
+  ): Promise<OrderProductInput[]> {
     const products: OrderProductInput[] = [];
 
     for (const item of dto.products) {
@@ -52,13 +54,16 @@ export class OrderService {
         _id: new Types.ObjectId(item.productId),
       });
 
-      if (!product || product.stock < item.quantity) {
-        throw new BadRequestException(
-          !product
-            ? errorMessages.NOT_FOUND.message.replace('{resource}', 'Product')
-            : errorMessages.INSUFFICIENT_STOCK.message,
+      if (!product) {
+        throw new NotFoundException(
+          errorMessages.NOT_FOUND.message.replace('{resource}', 'Product'),
         );
       }
+
+      if (product.stock < item.quantity) {
+        throw new BadRequestException(errorMessages.INSUFFICIENT_STOCK.message);
+      }
+
       products.push({
         productId: product._id,
         quantity: item.quantity,
@@ -70,7 +75,7 @@ export class OrderService {
   }
 
   private async decreaseProductsStock(
-    products: Awaited<ReturnType<OrderService['prepareOrderProducts']>>,
+    products: OrderProductInput[],
     session: ClientSession,
   ): Promise<void> {
     for (const item of products) {
@@ -82,10 +87,8 @@ export class OrderService {
     }
   }
 
-  private calculateTotal(
-    products: Awaited<ReturnType<OrderService['prepareOrderProducts']>>,
-  ): number {
-    return products.reduce((sum, product) => sum + product.subTotal, 0);
+  private calculateTotal(products: OrderProductInput[]): number {
+    return products.reduce((sum, item) => sum + item.subTotal, 0);
   }
 
   private toOrderResponse(
