@@ -25,9 +25,13 @@ export abstract class AbstractRepository<TDocument extends AbstractDocument> {
     return (await createdDocument.save({ session })).toJSON() as TDocument;
   }
 
-  async findOne(filterQuery: QueryFilter<TDocument>): Promise<TDocument> {
+  async findOne(
+    filterQuery: QueryFilter<TDocument>,
+    session?: ClientSession,
+  ): Promise<TDocument> {
     const document = await this.model
       .findOne(filterQuery)
+      .session(session ?? null)
       .lean<TDocument>(true);
 
     if (!document) {

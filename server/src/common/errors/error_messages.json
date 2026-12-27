@@ -25,5 +25,8 @@
   },
   "INTERNAL_SERVER_ERROR": {
     "message": "An unexpected error occurred"
+  },
+  "DUPLICATE_PRODUCTS": {
+    "message": "Duplicate products are not allowed"
   }
 }

@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { ClientSession, Model, Types } from 'mongoose';
 
@@ -37,7 +37,9 @@ export class ProductRepository extends AbstractRepository<ProductDocument> {
     );
 
     if (!product) {
-      throw new BadRequestException(errorMessages.INSUFFICIENT_STOCK.message);
+      throw new NotFoundException(
+        errorMessages.NOT_FOUND.message.replace('{resource}', 'Product'),
+      );
     }
   }
 }

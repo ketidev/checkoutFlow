@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import { ClientSession, Connection, Types } from 'mongoose';
 
@@ -26,7 +22,7 @@ export class OrderService {
 
     try {
       return await session.withTransaction(async () => {
-        const products = await this.prepareOrderProducts(dto);
+        const products = await this.prepareOrderProducts(dto, session);
 
         await this.decreaseProductsStock(products, session);
 
@@ -46,19 +42,21 @@ export class OrderService {
 
   private async prepareOrderProducts(
     dto: CreateOrderRequestDto,
+    session: ClientSession,
   ): Promise<OrderProductInput[]> {
+    const productIds = dto.products.map((item) => item.productId);
+
+    if (new Set(productIds).size !== productIds.length) {
+      throw new BadRequestException(errorMessages.DUPLICATE_PRODUCTS.message);
+    }
+
     const products: OrderProductInput[] = [];
 
     for (const item of dto.products) {
-      const product = await this.productRepository.findOne({
-        _id: new Types.ObjectId(item.productId),
-      });
-
-      if (!product) {
-        throw new NotFoundException(
-          errorMessages.NOT_FOUND.message.replace('{resource}', 'Product'),
-        );
-      }
+      const product = await this.productRepository.findOne(
+        { _id: new Types.ObjectId(item.productId) },
+        session,
+      );
 
       if (product.stock < item.quantity) {
         throw new BadRequestException(errorMessages.INSUFFICIENT_STOCK.message);

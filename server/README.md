@@ -1,71 +1,150 @@
-## Project setup
+# Mini E-commerce Checkout API
+
+## About the Project
+
+Mini E-commerce Checkout is a backend application for managing products and orders in an online store.
+
+The main goal of this project is to create orders, manage product stock, and save order data safely in the database.
+
+## Technologies
+
+- **Node.js** — JavaScript runtime environment
+- **NestJS** — Backend framework
+- **TypeScript** — Programming language
+- **MongoDB** — NoSQL database
+- **Mongoose** — MongoDB ODM
+- **class-validator** — Data validation
+- **Swagger** — API documentation
+
+## Implemented Features
+
+### Product Management
+
+- Create products.
+- Save product information in MongoDB.
+- Get product information.
+- Manage product stock.
+
+### Order Management
+
+- Create orders with multiple products.
+- Get product information using `productId`.
+- Prevent duplicate product IDs in one order.
+- Check if products exist and are available.
+- Calculate the `subtotal` for each product.
+- Calculate the total order price on the backend.
+- Save orders and their products in MongoDB.
+- Get full product information in orders using `populate`.
+- Support order statuses.
+
+### Inventory Management
+
+- Check product stock before creating an order.
+- Prevent customers from buying more products than are available.
+- Update product stock using atomic operations.
+- Protect stock when multiple orders are created at the same time.
+- Use MongoDB Transactions for order creation and stock updates.
+
+## Installation and Setup
+
+### Requirements
+
+Before running the project, make sure you have:
+
+- Node.js
+- npm
+- MongoDB Atlas or a MongoDB Replica Set
+
+MongoDB Transactions require a Replica Set.
+
+### 1. Clone the Repository
 
 ```bash
-$ npm install
+git clone <YOUR_REPOSITORY_URL>
 ```
 
-## Compile and run the project
+### 2. Go to the Server Directory
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+cd checkoutFlow/server
 ```
 
-## Run tests
+### 3. Install Dependencies
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm install
 ```
 
-## Deployment
+### 4. Set Environment Variables
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Create a `.env` file in the `server` directory:
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+```env
+PORT=3000
+MONGODB_URI=your_mongodb_connection_string
+```
+
+Replace the connection string with your MongoDB connection URL.
+
+### 5. Run the Application
+
+Start in development mode:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm run start:dev
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Build the application:
 
-## Resources
+```bash
+npm run build
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+Start in production mode:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```bash
+npm run start:prod
+```
 
-## Support
+## API Documentation
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+API documentation is available through Swagger UI:
 
-## Stay in touch
+```text
+http://localhost:3000/api
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+You can use Swagger to view and test the available API endpoints.
 
-## License
+## Order Creation Process
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+When a new order is created, the backend performs these steps:
+
+1. Checks if the request contains duplicate product IDs.
+2. Gets product information from the database.
+3. Checks if enough stock is available.
+4. Calculates each product's `subtotal` using the prices stored in the database.
+5. Decreases product stock.
+6. Calculates the total order price.
+7. Creates the order and gets full product information.
+8. Commits the transaction if all operations are successful.
+
+If any operation fails, the transaction is rolled back. This helps prevent incomplete changes in the database.
+
+## Data Consistency and Stock Management
+
+The application uses MongoDB's atomic `findOneAndUpdate()` operation to update product stock.
+
+Before updating stock, it checks if the available quantity is enough for the order.
+
+Order creation and stock updates are handled inside a MongoDB Transaction.
+
+This helps prevent stock problems when multiple orders try to buy the same product at the same time.
+
+## Additional Information
+
+- Product prices are taken from the database.
+- Order totals are calculated on the backend.
+- Prices sent by the client are not used for order calculations.
+- Duplicate product IDs in one order are not allowed.
+- Authentication is not implemented at this stage.
