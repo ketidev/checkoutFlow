@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { ProductResponseDto } from 'src/product/dto/product.response';
+import { OrderStatus } from '../enums/order.enum';
 
 export class OrderedProductDto extends ProductResponseDto {
   @ApiProperty({ example: 2 })
@@ -18,4 +19,10 @@ export class OrdersResponseDto {
 
   @ApiProperty({ example: 3799.96 })
   total!: number;
+
+  @ApiProperty({
+    enum: OrderStatus,
+    example: OrderStatus.PENDING,
+  })
+  status!: OrderStatus;
 }

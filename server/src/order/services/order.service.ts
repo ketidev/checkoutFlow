@@ -75,6 +75,7 @@ export class OrderService {
             subTotal: item.subTotal,
           })),
           total: order.total,
+          status: order.status,
         };
       });
 

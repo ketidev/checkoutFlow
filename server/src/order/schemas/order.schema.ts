@@ -3,6 +3,7 @@ import { SchemaTypes, Types } from 'mongoose';
 
 import { AbstractDocument } from 'src/database';
 import { ProductDocument } from 'src/product/schemas/product-schema';
+import { OrderStatus } from '../enums/order.enum';
 
 @Schema({ _id: false })
 export class OrderProductDocument {
@@ -48,6 +49,13 @@ export class OrderDocument extends AbstractDocument {
     min: 0,
   })
   total!: number;
+  @Prop({
+    type: String,
+    enum: OrderStatus,
+    default: OrderStatus.PENDING,
+    required: true,
+  })
+  status!: OrderStatus;
 }
 
 export const OrderSchema = SchemaFactory.createForClass(OrderDocument);
