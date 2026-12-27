@@ -1,5 +1,11 @@
 import { Logger, NotFoundException } from '@nestjs/common';
-import { Model, QueryFilter, Types, UpdateQuery } from 'mongoose';
+import {
+  ClientSession,
+  Model,
+  QueryFilter,
+  Types,
+  UpdateQuery,
+} from 'mongoose';
 import { AbstractDocument } from '../../database';
 
 export abstract class AbstractRepository<TDocument extends AbstractDocument> {
@@ -7,12 +13,16 @@ export abstract class AbstractRepository<TDocument extends AbstractDocument> {
 
   constructor(protected readonly model: Model<TDocument>) {}
 
-  async create(document: Omit<TDocument, '_id'>): Promise<TDocument> {
+  async create(
+    document: Omit<TDocument, '_id'>,
+    session?: ClientSession,
+  ): Promise<TDocument> {
     const createdDocument = new this.model({
       ...document,
       _id: new Types.ObjectId(),
     });
-    return (await createdDocument.save()).toJSON() as unknown as TDocument;
+
+    return (await createdDocument.save({ session })).toJSON() as TDocument;
   }
 
   async findOne(filterQuery: QueryFilter<TDocument>): Promise<TDocument> {

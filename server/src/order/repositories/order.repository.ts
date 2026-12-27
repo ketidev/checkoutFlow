@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { ClientSession, Model } from 'mongoose';
 
 import { AbstractRepository } from 'src/common/repositories/abstract.repository';
 import { OrderDocument } from '../schemas/order.schema';
@@ -16,9 +16,19 @@ export class OrderRepository extends AbstractRepository<OrderDocument> {
     super(OrderModel);
   }
 
-  async create(data: Partial<OrderDocument>): Promise<any> {
-    const order = await super.create(data as Omit<OrderDocument, '_id'>);
+  async create(
+    data: Partial<OrderDocument>,
+    session?: ClientSession,
+  ): Promise<any> {
+    const order = await super.create(
+      data as Omit<OrderDocument, '_id'>,
+      session,
+    );
 
-    return this.model.findById(order._id).populate('products.productId').lean();
+    return this.model
+      .findById(order._id)
+      .populate('products.productId')
+      .session(session ?? null)
+      .lean();
   }
 }

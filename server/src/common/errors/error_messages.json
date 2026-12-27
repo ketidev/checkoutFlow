@@ -11,6 +11,9 @@
   "BAD_REQUEST": {
     "message": "Invalid request"
   },
+  "INSUFFICIENT_STOCK": {
+    "message": "Insufficient stock"
+  },
   "UNAUTHORIZED": {
     "message": "Authentication required"
   },
