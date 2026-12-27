@@ -1,8 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { ProductDocument } from 'src/schemas/product-schema';
-import { AbstractRepository } from './base.repository';
+import { AbstractRepository } from 'src/common/database';
+import { ProductDocument } from 'src/product/schemas/product-schema';
 
 @Injectable()
 export class ProductRepository extends AbstractRepository<ProductDocument> {

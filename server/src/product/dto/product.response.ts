@@ -6,6 +6,4 @@ export class ProductResponseDto {
   price!: number;
   stock!: number;
   thumbnail!: string;
-  created_at!: Date;
-  updated_at!: Date;
 }
