@@ -1,6 +1,7 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { ApiResponseDto } from '../../common/dto/api-response.dto';
+import { Injectable } from '@nestjs/common';
 
+import { AppException } from 'src/common/errors/app.exception';
+import { ErrorCode } from 'src/common/errors/error_codes';
 import { CreateProductDto } from '../dto/product.request';
 import { ProductResponseDto } from '../dto/product.response';
 import { ProductRepository } from '../repositories/product.repository';
@@ -10,44 +11,29 @@ import { ProductDocument } from '../schemas/product-schema';
 export class ProductService {
   constructor(private readonly productRepository: ProductRepository) {}
 
-  async create(
-    dto: CreateProductDto,
-  ): Promise<ApiResponseDto<ProductResponseDto>> {
-    const product: ProductDocument = await this.productRepository.create(dto);
+  async create(dto: CreateProductDto): Promise<ProductResponseDto> {
+    const product = await this.productRepository.create(dto);
 
-    return {
-      success: true,
-      error: false,
-      message: 'Product created successfully',
-      data: this.toProductResponse(product),
-    };
+    return this.toProductResponse(product);
   }
 
-  async findAll(): Promise<ApiResponseDto<ProductResponseDto[]>> {
+  async findAll(): Promise<ProductResponseDto[]> {
     const products: ProductDocument[] = await this.productRepository.find();
 
-    return {
-      success: true,
-      error: false,
-      message: 'Products retrieved successfully',
-      data: products.map((product) => this.toProductResponse(product)),
-    };
+    return products.map((product) => this.toProductResponse(product));
   }
 
-  async delete(id: string): Promise<ApiResponseDto<ProductResponseDto>> {
+  async delete(id: string): Promise<ProductResponseDto> {
     const product: ProductDocument | null =
       await this.productRepository.findOneAndDelete({ _id: id });
 
     if (!product) {
-      throw new NotFoundException('Product not found');
+      throw new AppException(ErrorCode.NOT_FOUND, {
+        resource: 'Product',
+      });
     }
 
-    return {
-      success: true,
-      error: false,
-      message: 'Product deleted successfully',
-      data: this.toProductResponse(product),
-    };
+    return this.toProductResponse(product);
   }
 
   private toProductResponse(product: ProductDocument): ProductResponseDto {

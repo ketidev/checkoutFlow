@@ -9,7 +9,7 @@ export class ProductDocument extends AbstractDocument {
   @Prop({ type: String, required: true, trim: true })
   title!: string;
 
-  @Prop({ type: String, required: true })
+  @Prop({ type: String, required: true, trim: true })
   description!: string;
 
   @Prop({ type: String, required: true, trim: true })
@@ -29,7 +29,7 @@ export class ProductDocument extends AbstractDocument {
   })
   stock!: number;
 
-  @Prop({ type: String, required: true })
+  @Prop({ type: String, required: true, trim: true })
   thumbnail!: string;
 }
 

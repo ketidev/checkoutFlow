@@ -5,6 +5,8 @@ import {
   IsNumber,
   IsPositive,
   IsString,
+  IsUrl,
+  MaxLength,
   Min,
 } from 'class-validator';
 
@@ -12,6 +14,7 @@ export class CreateProductDto {
   @ApiProperty({ description: 'Product title', example: 'iPhone 15 Pro' })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(150)
   title!: string;
 
   @ApiProperty({
@@ -20,11 +23,13 @@ export class CreateProductDto {
   })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(1000)
   description!: string;
 
   @ApiProperty({ description: 'Product category', example: 'smartphones' })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(100)
   category!: string;
 
   @ApiProperty({ description: 'Product price', example: 999.99, minimum: 0 })
@@ -43,5 +48,6 @@ export class CreateProductDto {
   })
   @IsString()
   @IsNotEmpty()
+  @IsUrl()
   thumbnail!: string;
 }
