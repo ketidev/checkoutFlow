@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { AbstractDocument } from 'src/common/database';
+import { AbstractDocument } from 'src/database';
 
 @Schema({
   versionKey: false,
