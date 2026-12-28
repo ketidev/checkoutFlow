@@ -2,9 +2,9 @@
 
 ## About the Project
 
-Mini E-commerce Checkout is a backend application for managing products and orders in an online store.
+Mini E-commerce Checkout is a backend application built with NestJS for managing products, orders and inventory in an online store.
 
-The main goal of this project is to create orders, manage product stock, and save order data safely in the database.
+The main goal of this project is to implement a reliable checkout process that handles order creation, product stock management and data consistency using MongoDB transactions.
 
 ## Technologies
 
@@ -13,37 +13,64 @@ The main goal of this project is to create orders, manage product stock, and sav
 - **TypeScript** — Programming language
 - **MongoDB** — NoSQL database
 - **Mongoose** — MongoDB ODM
-- **class-validator** — Data validation
+- **class-validator** — Request data validation
 - **Swagger** — API documentation
+- **Jest** — Unit testing
+- **ts-jest** — TypeScript support for Jest
 
 ## Implemented Features
 
 ### Product Management
 
 - Create products.
-- Save product information in MongoDB.
-- Get product information.
+- Store product information in MongoDB.
+- Retrieve product information.
 - Manage product stock.
 
 ### Order Management
 
-- Create orders with multiple products.
-- Get product information using `productId`.
-- Prevent duplicate product IDs in one order.
-- Check if products exist and are available.
-- Calculate the `subtotal` for each product.
+- Create orders containing multiple products.
+- Retrieve product information using `productId`.
+- Prevent duplicate product IDs within an order.
+- Validate product existence and availability.
+- Calculate individual product subtotals.
 - Calculate the total order price on the backend.
-- Save orders and their products in MongoDB.
-- Get full product information in orders using `populate`.
+- Store orders and their product references in MongoDB.
+- Retrieve complete product information using Mongoose `populate`.
 - Support order statuses.
 
 ### Inventory Management
 
-- Check product stock before creating an order.
-- Prevent customers from buying more products than are available.
-- Update product stock using atomic operations.
-- Protect stock when multiple orders are created at the same time.
-- Use MongoDB Transactions for order creation and stock updates.
+- Validate available stock before order creation.
+- Prevent orders exceeding available stock.
+- Update product stock using atomic database operations.
+- Handle concurrent stock updates.
+- Use MongoDB transactions to maintain consistency between order creation and stock updates.
+
+### Testing
+
+- Configured Jest and ts-jest for unit testing.
+- Configured Jest module mapping to support TypeScript import aliases.
+- Implemented unit tests for `OrderService`.
+
+**OrderService test coverage:**
+
+- Product retrieval.
+- Subtotal and total price calculations.
+- Product stock reduction.
+- Order creation and repository method calls.
+- MongoDB transaction execution.
+- Session cleanup.
+- Order response structure validation.
+
+### Code Organization
+
+- Configured TypeScript path aliases for cleaner imports:
+  - `@common`
+  - `@order`
+  - `@product`
+  - `@database`
+- Organized test mocks and test data into a separate file.
 
 ## Installation and Setup
 
@@ -55,7 +82,7 @@ Before running the project, make sure you have:
 - npm
 - MongoDB Atlas or a MongoDB Replica Set
 
-MongoDB Transactions require a Replica Set.
+**Note:** MongoDB transactions require a Replica Set.
 
 ### 1. Clone the Repository
 
@@ -75,7 +102,7 @@ cd checkoutFlow/server
 npm install
 ```
 
-### 4. Set Environment Variables
+### 4. Configure Environment Variables
 
 Create a `.env` file in the `server` directory:
 
@@ -106,45 +133,63 @@ Start in production mode:
 npm run start:prod
 ```
 
+## Running Tests
+
+Run all unit tests:
+
+```bash
+npm run test
+```
+
+Run tests in watch mode:
+
+```bash
+npm run test:watch
+```
+
+Run tests with coverage:
+
+```bash
+npm run test:cov
+```
+
 ## API Documentation
 
-API documentation is available through Swagger UI:
+Swagger UI is available at:
 
 ```text
 http://localhost:3000/api
 ```
 
-You can use Swagger to view and test the available API endpoints.
+Use Swagger to explore and test the available API endpoints.
 
 ## Order Creation Process
 
-When a new order is created, the backend performs these steps:
+When a new order is submitted, the backend performs the following operations:
 
-1. Checks if the request contains duplicate product IDs.
-2. Gets product information from the database.
-3. Checks if enough stock is available.
-4. Calculates each product's `subtotal` using the prices stored in the database.
+1. Validates the request and checks for duplicate product IDs.
+2. Retrieves product information from the database.
+3. Checks product availability and stock quantities.
+4. Calculates each product's subtotal using the database price.
 5. Decreases product stock.
 6. Calculates the total order price.
-7. Creates the order and gets full product information.
-8. Commits the transaction if all operations are successful.
+7. Creates the order and populates product information.
+8. Commits the transaction if all operations succeed.
 
-If any operation fails, the transaction is rolled back. This helps prevent incomplete changes in the database.
+If any operation fails, the transaction is rolled back to prevent partial database updates.
 
 ## Data Consistency and Stock Management
 
 The application uses MongoDB's atomic `findOneAndUpdate()` operation to update product stock.
 
-Before updating stock, it checks if the available quantity is enough for the order.
+Stock updates include a condition that ensures sufficient inventory is available before reducing the quantity.
 
-Order creation and stock updates are handled inside a MongoDB Transaction.
-
-This helps prevent stock problems when multiple orders try to buy the same product at the same time.
+Order creation and stock updates are executed within a MongoDB transaction. This helps maintain data consistency and prevents overselling when multiple orders attempt to purchase the same product concurrently.
 
 ## Additional Information
 
-- Product prices are taken from the database.
-- Order totals are calculated on the backend.
-- Prices sent by the client are not used for order calculations.
-- Duplicate product IDs in one order are not allowed.
-- Authentication is not implemented at this stage.
+- Product prices are retrieved from the database.
+- Order subtotals and totals are calculated on the backend.
+- Client-provided prices are not used for order calculations.
+- Duplicate product IDs within a single order are not allowed.
+- Authentication and authorization are not implemented at this stage.
