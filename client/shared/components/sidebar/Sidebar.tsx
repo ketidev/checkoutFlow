@@ -1,6 +1,8 @@
 
 "use client";
 
+import { X } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { navigationItems } from "@/shared/config/navigation";
@@ -37,69 +39,66 @@ export default function Sidebar({
 };
 
   return (
-    // <aside
-    //   id="main-navigation"
-    //   className={`${styles.sidebar} ${isOpen ? styles.open : ""}`}
-    //   aria-label="Main sidebar"
-    //   aria-hidden={!isOpen && undefined}
-    // >
-    //   <div className={styles.sidebarHeader}>
-    //     <Link
-    //       href="/products"
-    //       className={styles.logo}
-    //       onClick={onClose}
-    //     >
-    //       <span className={styles.logoTitle}>CHECKOUTFLOW</span>
-
-    //       <span className={styles.logoSubtitle}>
-    //         Checkout Flow Management System
-    //       </span>
-    //     </Link>
-
-    //     <button
-    //       type="button"
-    //       className={styles.closeButton}
-    //       onClick={onClose}
-    //       aria-label="Close navigation"
-    //       tabIndex={isOpen ? 0 : -1}
-    //     >
-    //       <X size={20} aria-hidden="true" />
-    //     </button>
-    //   </div>
-
-    //   <nav aria-label="Main navigation">
-    //     <ul className={styles.navigation}>
-    //       {navigationItems.map(({ title, href, icon: Icon }) => {
-    //         const isActive = isActiveRoute(href);
-
-    //         return (
-    //           <li key={href}>
-    //             <Link
-    //               href={href}
-    //               className={`${styles.navigationLink} ${
-    //                 isActive ? styles.active : ""
-    //               }`}
-    //               aria-current={isActive ? "page" : undefined}
-    //               onClick={onClose}
-    //             >
-    //               <Icon
-    //                 size={20}
-    //                 strokeWidth={2}
-    //                 aria-hidden="true"
-    //               />
-
-    //               <span>{title}</span>
-    //             </Link>
-    //           </li>
-    //         );
-    //       })}
-    //     </ul>
-    //   </nav>
-    // </aside>
-
     <aside
-  className={styles.sidebar}
-  style={{ backgroundColor: "red" }}
-></aside>
+      id="main-navigation"
+      className={`${styles.sidebar} ${isOpen ? styles.open : ""}`}
+      aria-label="Main sidebar"
+      aria-hidden={!isOpen && undefined}
+    >
+      <div className={styles.sidebarHeader}>
+        <Link
+          href="/products"
+          className={styles.logo}
+          onClick={onClose}
+        >
+          <span className={styles.logoTitle}>CHECKOUTFLOW</span>
+
+          <span className={styles.logoSubtitle}>
+            Checkout Flow Management System
+          </span>
+        </Link>
+
+        <button
+          type="button"
+          className={styles.closeButton}
+          onClick={onClose}
+          aria-label="Close navigation"
+          tabIndex={isOpen ? 0 : -1}
+        >
+          <X size={20} aria-hidden="true" />
+        </button>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul className={styles.navigation}>
+          {navigationItems.map(({ title, href, icon: Icon }) => {
+            const isActive = isActiveRoute(href);
+
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className={`${styles.navigationLink} ${
+                    isActive ? styles.active : ""
+                  }`}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={onClose}
+                >
+                  <Icon
+                    size={20}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+
+                  <span>{title}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </aside>
+
+
   );
 }

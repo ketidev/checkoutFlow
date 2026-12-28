@@ -36,7 +36,6 @@ export default function RootLayout({
           <ResponsiveLayout>
             {children}
           </ResponsiveLayout>
-
           <GlobalLoader />
         </NotificationProvider>
       </body>
