@@ -1,6 +1,6 @@
 "use client";
 
-import productsFacade from "@/features/products/services/product.facade";
+import productsFacade from "@/features/products/facade/product.facade";
 import { ProductListResponse } from "@/features/products/types/response";
 import { useCallback, useEffect, useState } from "react";
 

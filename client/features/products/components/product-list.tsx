@@ -3,28 +3,19 @@
 import { useState } from "react";
 
 import { productColumns } from "@/features/products/components/product-columns";
+import productsFacade from "@/features/products/facade/product.facade";
 import useProducts from "@/features/products/hooks/useProduct";
 import { Product } from "@/features/products/types/response";
 import GenericTable from "@/shared/components/table/GenericTable";
 import DeleteDialog from "@/shared/components/ui/DeleteDialog";
+import { useNotification } from "@/shared/providers/NotificationProvider";
 
 export default function ProductList() {
   const { products, error, refetch } = useProducts();
 
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-
-  const handleEdit = (product: Product) => {
-    setSelectedProduct(product);
-    setIsEditDialogOpen(true);
-  };
-
-  const handleEditDialogClose = () => {
-    setIsEditDialogOpen(false);
-    setSelectedProduct(null);
-  };
 
   const handleDeleteClick = (product: Product) => {
     setSelectedProduct(product);
@@ -38,7 +29,7 @@ export default function ProductList() {
     setSelectedProduct(null);
   };
 
-  // const { notify } = useNotification();
+  const { notify } = useNotification();
 
   const handleDeleteConfirm = async () => {
     if (!selectedProduct) return;
@@ -46,17 +37,15 @@ export default function ProductList() {
     try {
       setIsDeleting(true);
 
-      // Delete API ჯერ არ გვაქვს.
-      // აქ დაემატება productsFacade.deleteProduct(selectedProduct.id).
-
+      await productsFacade.deleteProduct(selectedProduct.id);
       await refetch();
 
       setIsDeleteDialogOpen(false);
       setSelectedProduct(null);
 
-      // notify("Product deleted successfully!", "success");
+      notify("Product deleted successfully!", "success");
     } catch {
-      // notify("Failed to delete product.", "error");
+      notify("Failed to delete product.", "error");
     } finally {
       setIsDeleting(false);
     }
@@ -71,24 +60,8 @@ export default function ProductList() {
       <GenericTable<Product>
         columns={productColumns}
         data={products.data}
-        onEdit={handleEdit}
         onDelete={handleDeleteClick}
       />
-
-      {/* <Dialog
-        isOpen={isEditDialogOpen}
-        onClose={handleEditDialogClose}
-        title="Edit Product"
-        description="Update product information"
-      >
-        {selectedProduct && (
-          <UpdateProductForm
-            product={selectedProduct}
-            onClose={handleEditDialogClose}
-            onSuccess={refetch}
-          />
-        )}
-      </Dialog> */}
 
       <DeleteDialog
         isOpen={isDeleteDialogOpen}

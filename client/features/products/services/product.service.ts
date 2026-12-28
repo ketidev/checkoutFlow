@@ -12,7 +12,9 @@ class ProductService {
   private readonly api = new ApiService();
 
   getAll(): Promise<ProductListResponse> {
-    return this.api.get<ProductListResponse>(API_ENDPOINTS.products.root);
+    return this.api.get<ProductListResponse>(API_ENDPOINTS.products.root, {
+      showGlobalLoading: true,
+    });
   }
 
   create(payload: ProductRequest): Promise<ProductResponse> {
