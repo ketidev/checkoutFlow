@@ -14,6 +14,14 @@ async function bootstrap(): Promise<void> {
 
   app.enableCors();
 
+  app.enableCors({
+    origin: process.env.FRONTEND_URL ?? 'http://localhost:3000',
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+    credentials: true,
+  });
+
+  app.setGlobalPrefix('api');
+
   app.useGlobalFilters(new GlobalExceptionFilter());
 
   app.useGlobalPipes(
