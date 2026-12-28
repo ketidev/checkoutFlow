@@ -1,3 +1,6 @@
+import { ResponseMessage } from '@common/constants/response-message';
+import { ApiResponseDto } from '@common/dto/api-response.dto';
+import { ResponseFactory } from '@common/factories/response.factory';
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import {
   ApiBody,
@@ -5,14 +8,9 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-
-import { ResponseMessage } from 'src/common/constants/response-message';
-import { ApiResponseDto } from 'src/common/dto/api-response.dto';
-import { ResponseFactory } from 'src/common/factories/response.factory';
-
-import { CreateOrderRequestDto } from '../dto/order.request';
-import { OrdersResponseDto } from '../dto/order.response';
-import { OrderFacade } from '../services/order.facade';
+import { CreateOrderRequestDto } from '@order/dto/order.request';
+import { OrdersResponseDto } from '@order/dto/order.response';
+import { OrderFacade } from '@order/services/order.facade';
 
 @ApiTags('Orders')
 @Controller('orders')

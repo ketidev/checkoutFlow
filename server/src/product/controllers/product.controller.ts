@@ -1,3 +1,6 @@
+import { ResponseMessage } from '@common/constants/response-message';
+import { ApiResponseDto } from '@common/dto/api-response.dto';
+import { ResponseFactory } from '@common/factories/response.factory';
 import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
 import {
   ApiBody,
@@ -7,13 +10,9 @@ import {
   ApiTags,
   getSchemaPath,
 } from '@nestjs/swagger';
-
-import { ResponseMessage } from '../../common/constants/response-message';
-import { ApiResponseDto } from '../../common/dto/api-response.dto';
-import { ResponseFactory } from '../../common/factories/response.factory';
-import { CreateProductDto } from '../dto/product.request';
-import { ProductResponseDto } from '../dto/product.response';
-import { ProductService } from '../services/product.service';
+import { CreateProductDto } from '@product/dto/product.request';
+import { ProductResponseDto } from '@product/dto/product.response';
+import { ProductService } from '@product/services/product.service';
 
 @Controller('products')
 @ApiTags('product')

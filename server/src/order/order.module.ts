@@ -1,12 +1,12 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
+import { OrderController } from '@order/controllers/order.controller';
+import { OrderRepository } from '@order/repositories/order.repository';
+import { OrderDocument, OrderSchema } from '@order/schemas/order.schema';
+import { OrderFacade } from '@order/services/order.facade';
 
 import { OrderService } from '@order/services/order.service';
-import { ProductModule } from 'src/product/product.module';
-import { OrderController } from './controllers/order.controller';
-import { OrderRepository } from './repositories/order.repository';
-import { OrderDocument, OrderSchema } from './schemas/order.schema';
-import { OrderFacade } from './services/order.facade';
+import { ProductModule } from '@product/product.module';
 
 @Module({
   imports: [

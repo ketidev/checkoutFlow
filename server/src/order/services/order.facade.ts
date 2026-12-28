@@ -1,8 +1,7 @@
 import { Injectable } from '@nestjs/common';
-
-import { CreateOrderRequestDto } from '../dto/order.request';
-import { OrdersResponseDto } from '../dto/order.response';
-import { OrderService } from '../services/order.service';
+import { CreateOrderRequestDto } from '@order/dto/order.request';
+import { OrdersResponseDto } from '@order/dto/order.response';
+import { OrderService } from '@order/services/order.service';
 
 @Injectable()
 export class OrderFacade {

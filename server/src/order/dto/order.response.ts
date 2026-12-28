@@ -1,9 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { OrderStatus } from '@order/enums/order.enum';
+import { OrderDocument } from '@order/schemas/order.schema';
+import { ProductResponseDto } from '@product/dto/product.response';
+import { ProductDocument } from '@product/schemas/product-schema';
 import { Types } from 'mongoose';
-import { ProductResponseDto } from 'src/product/dto/product.response';
-import { ProductDocument } from 'src/product/schemas/product-schema';
-import { OrderStatus } from '../enums/order.enum';
-import { OrderDocument } from '../schemas/order.schema';
 
 export class OrderedProductDto extends ProductResponseDto {
   @ApiProperty({ example: 2 })

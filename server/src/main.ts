@@ -1,8 +1,8 @@
+import { GlobalExceptionFilter } from '@common/errors/global-exception.filter';
+import { setupSwagger } from '@config/swagger';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-import { GlobalExceptionFilter } from './common/errors/global-exception.filter';
-import { setupSwagger } from './config/swagger';
+import { AppModule } from 'src/app.module';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);

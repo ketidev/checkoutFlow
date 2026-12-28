@@ -1,10 +1,9 @@
+import { AbstractRepository } from '@common/repositories/abstract.repository';
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
+import { PopulatedOrder } from '@order/dto/order.response';
+import { OrderDocument } from '@order/schemas/order.schema';
 import { ClientSession, Model } from 'mongoose';
-
-import { AbstractRepository } from 'src/common/repositories/abstract.repository';
-import { PopulatedOrder } from '../dto/order.response';
-import { OrderDocument } from '../schemas/order.schema';
 
 @Injectable()
 export class OrderRepository extends AbstractRepository<OrderDocument> {
