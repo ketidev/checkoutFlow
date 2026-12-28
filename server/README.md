@@ -17,6 +17,8 @@ The main goal of this project is to implement a reliable checkout process that h
 - **Swagger** — API documentation
 - **Jest** — Unit testing
 - **ts-jest** — TypeScript support for Jest
+- **nestjs-pino** — Structured HTTP request logging
+- **pino-pretty** — Human-readable log formatting
 
 ## Implemented Features
 
@@ -46,6 +48,13 @@ The main goal of this project is to implement a reliable checkout process that h
 - Update product stock using atomic database operations.
 - Handle concurrent stock updates.
 - Use MongoDB transactions to maintain consistency between order creation and stock updates.
+
+### Logging
+
+- Integrated Pino for structured HTTP request logging.
+- Configured human-readable log formatting using pino-pretty.
+- Added automatic logging of HTTP methods, URLs, response status codes and response times.
+- Configured sensitive data redaction for request headers, including cookies and authorization tokens.
 
 ### Testing
 
