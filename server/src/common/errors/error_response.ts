@@ -1,5 +1,5 @@
 import { ErrorCode } from '@common/errors/error_codes';
-import errorMessages from '@common/errors/error_messages';
+import errorMessages from '@common/errors/error_messages.json';
 
 export class ErrorResponse {
   static getMessage(
