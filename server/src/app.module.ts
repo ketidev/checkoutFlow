@@ -1,8 +1,8 @@
+import { DatabaseModule } from '@database/database.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { DatabaseModule } from './database';
-import { OrderModule } from './order/order.module';
-import { ProductModule } from './product/product.module';
+import { OrderModule } from '@order/order.module';
+import { ProductModule } from '@product/product.module';
 
 @Module({
   imports: [

@@ -1,11 +1,10 @@
+import { AppException } from '@common/errors/app.exception';
+import { ErrorCode } from '@common/errors/error_codes';
 import { Injectable } from '@nestjs/common';
-
-import { AppException } from 'src/common/errors/app.exception';
-import { ErrorCode } from 'src/common/errors/error_codes';
-import { CreateProductDto } from '../dto/product.request';
-import { ProductResponseDto } from '../dto/product.response';
-import { ProductRepository } from '../repositories/product.repository';
-import { ProductDocument } from '../schemas/product-schema';
+import { CreateProductDto } from '@product/dto/product.request';
+import { ProductResponseDto } from '@product/dto/product.response';
+import { ProductRepository } from '@product/repositories/product.repository';
+import { ProductDocument } from '@product/schemas/product-schema';
 
 @Injectable()
 export class ProductService {

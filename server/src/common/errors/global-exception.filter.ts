@@ -1,3 +1,6 @@
+import { AppException } from '@common/errors/app.exception';
+import { ERROR_STATUS_CODES, ErrorCode } from '@common/errors/error_codes';
+import { ErrorResponse } from '@common/errors/error_response';
 import {
   ArgumentsHost,
   Catch,
@@ -7,10 +10,6 @@ import {
   Logger,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
-
-import { AppException } from './app.exception';
-import { ERROR_STATUS_CODES, ErrorCode } from './error_codes';
-import { ErrorResponse } from './error_response';
 
 @Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {

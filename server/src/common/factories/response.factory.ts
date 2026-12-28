@@ -1,4 +1,4 @@
-import { ResponseMessage } from '../constants/response-message';
+import { ResponseMessage } from '@common/constants/response-message';
 
 export class ResponseFactory {
   static create(message: ResponseMessage, controllerName: string): string {

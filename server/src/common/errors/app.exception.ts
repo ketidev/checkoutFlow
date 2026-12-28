@@ -1,6 +1,6 @@
+import { ERROR_STATUS_CODES, ErrorCode } from '@common/errors/error_codes';
+import { ErrorResponse } from '@common/errors/error_response';
 import { HttpException } from '@nestjs/common';
-import { ERROR_STATUS_CODES, ErrorCode } from './error_codes';
-import { ErrorResponse } from './error_response';
 
 export class AppException extends HttpException {
   public readonly errorCode: ErrorCode;

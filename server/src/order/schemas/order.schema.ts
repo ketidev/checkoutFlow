@@ -1,9 +1,8 @@
+import { AbstractDocument } from '@database/abstract.schema';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { OrderStatus } from '@order/enums/order.enum';
+import { ProductDocument } from '@product/schemas/product-schema';
 import { SchemaTypes, Types } from 'mongoose';
-
-import { AbstractDocument } from 'src/database';
-import { ProductDocument } from 'src/product/schemas/product-schema';
-import { OrderStatus } from '../enums/order.enum';
 
 @Schema({ _id: false })
 export class OrderProductDocument {

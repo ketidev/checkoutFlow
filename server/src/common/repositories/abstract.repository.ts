@@ -1,3 +1,4 @@
+import { AbstractDocument } from '@database/abstract.schema';
 import { Logger, NotFoundException } from '@nestjs/common';
 import {
   ClientSession,
@@ -6,7 +7,6 @@ import {
   Types,
   UpdateQuery,
 } from 'mongoose';
-import { AbstractDocument } from '../../database';
 
 export abstract class AbstractRepository<TDocument extends AbstractDocument> {
   protected abstract readonly logger: Logger;
