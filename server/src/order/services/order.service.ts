@@ -1,14 +1,15 @@
 import errorMessages from '@common/errors/error_messages.json';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
-import { CreateOrderRequestDto } from '@order/dto/order.request';
-import {
+import type { CreateOrderRequestDto } from '@order/dto/order.request';
+import type {
   OrderProductInput,
   OrdersResponseDto,
 } from '@order/dto/order.response';
 import { OrderRepository } from '@order/repositories/order.repository';
 import { ProductRepository } from '@product/repositories/product.repository';
-import { ClientSession, Connection, Types } from 'mongoose';
+import type { ClientSession, Connection } from 'mongoose';
+import { Types } from 'mongoose';
 
 @Injectable()
 export class OrderService {

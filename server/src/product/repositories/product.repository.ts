@@ -1,4 +1,4 @@
-import errorMessages from '@common/errors/error_messages.json';
+import errorMessages from '@common/errors/error_messages';
 import { AbstractRepository } from '@common/repositories/abstract.repository';
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
