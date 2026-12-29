@@ -1,6 +1,12 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Pencil, Trash2 } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Pencil,
+  ShoppingCart,
+  Trash2,
+} from "lucide-react";
 
 import type { GenericTableProps } from "@/shared/types/table.types";
 
@@ -9,11 +15,12 @@ export default function GenericTable<T extends { id: string }>({
   data,
   onEdit,
   onDelete,
+  onCart,
   pagination,
 }: GenericTableProps<T>) {
   const safeData = Array.isArray(data) ? data : [];
 
-  const hasActions = Boolean(onEdit || onDelete);
+  const hasActions = Boolean(onEdit || onDelete || onCart);
   const hasPagination = (pagination?.totalPages ?? 0) > 1;
 
   const startItem =
@@ -70,6 +77,18 @@ export default function GenericTable<T extends { id: string }>({
                   {hasActions && (
                     <td className="px-5 py-4">
                       <div className="flex justify-end gap-2">
+                        {onCart && (
+                          <button
+                            type="button"
+                            onClick={() => onCart(row)}
+                            aria-label="Add to cart"
+                            title="Add to cart"
+                            className="rounded-lg bg-blue-50 p-2 text-blue-600 transition-colors hover:bg-blue-100 hover:text-blue-800"
+                          >
+                            <ShoppingCart size={18} strokeWidth={2.5} />
+                          </button>
+                        )}
+
                         {onEdit && (
                           <button
                             type="button"

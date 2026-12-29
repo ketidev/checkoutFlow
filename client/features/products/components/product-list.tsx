@@ -1,21 +1,42 @@
+
 "use client";
 
 import { useState } from "react";
 
+import useCartStore from "@/features/cart/store/cart.store";
 import { productColumns } from "@/features/products/components/product-columns";
+import { PRODUCT_MESSAGES } from "@/features/products/constants/product.message";
 import productsFacade from "@/features/products/facade/product.facade";
 import useProducts from "@/features/products/hooks/useProduct";
-import { Product } from "@/features/products/types/response";
+import type { Product } from "@/features/products/types/response";
 import GenericTable from "@/shared/components/table/GenericTable";
 import DeleteDialog from "@/shared/components/ui/DeleteDialog";
 import { useNotification } from "@/shared/providers/NotificationProvider";
 
 export default function ProductList() {
   const { products, error, refetch } = useProducts();
+  const { notify } = useNotification();
+
+  const addToCart = useCartStore((state) => state.addToCart);
+  const removeFromCart = useCartStore((state) => state.removeFromCart);
 
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  const handleAddToCart = (product: Product) => {
+    if (!addToCart(product)) {
+      notify(
+        product.stock <= 0
+          ? PRODUCT_MESSAGES.outOfStock
+          : PRODUCT_MESSAGES.alreadyInCart,
+        "error",
+      );
+      return;
+    }
+
+    notify(PRODUCT_MESSAGES.added, "success");
+  };
 
   const handleDeleteClick = (product: Product) => {
     setSelectedProduct(product);
@@ -29,26 +50,22 @@ export default function ProductList() {
     setSelectedProduct(null);
   };
 
-  const { notify } = useNotification();
-
-  const handleAddToCart = (product: Product) => {
-  console.log("Add to cart:", product);
-};
   const handleDeleteConfirm = async () => {
     if (!selectedProduct) return;
 
-    try {
-      setIsDeleting(true);
+    setIsDeleting(true);
 
+    try {
       await productsFacade.deleteProduct(selectedProduct.id);
+      removeFromCart(selectedProduct.id);
       await refetch();
 
       setIsDeleteDialogOpen(false);
       setSelectedProduct(null);
 
-      notify("Product deleted successfully!", "success");
+      notify(PRODUCT_MESSAGES.deleted, "success");
     } catch {
-      notify("Failed to delete product.", "error");
+      notify(PRODUCT_MESSAGES.deleteFailed, "error");
     } finally {
       setIsDeleting(false);
     }
@@ -56,14 +73,13 @@ export default function ProductList() {
 
   return (
     <div className="mt-6">
-      {error && (
-        <p className="mb-4 text-sm text-red-600">{error}</p>
-      )}
+      {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
 
       <GenericTable<Product>
-        columns={productColumns(handleAddToCart)}
-        data={products.data}
+        columns={productColumns}
+        data={products.data ?? []}
         onDelete={handleDeleteClick}
+        onCart={handleAddToCart}
       />
 
       <DeleteDialog

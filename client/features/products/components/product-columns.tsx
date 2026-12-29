@@ -1,10 +1,7 @@
 import { Product } from "@/features/products/types/response";
 import type { TableColumn } from "@/shared/types/table.types";
-import { ShoppingCart } from "lucide-react";
 
-export const productColumns = (
-  onAddToCart: (product: Product) => void,
-): TableColumn<Product>[] => [
+export const productColumns: TableColumn<Product>[] = [
   {
     key: "image",
     label: "Image",
@@ -45,21 +42,6 @@ export const productColumns = (
       >
         {value}
       </span>
-    ),
-  },
-  {
-    key: "cart",
-    label: "Cart",
-    render: (_, row) => (
-      <button
-        type="button"
-        title="Add to cart"
-        disabled={row.stock <= 0}
-        onClick={() => onAddToCart(row)}
-        className="text-blue-600 hover:text-blue-800 disabled:cursor-not-allowed disabled:text-gray-400"
-      >
-        <ShoppingCart size={20} />
-      </button>
     ),
   },
 ];

@@ -1,42 +1,34 @@
-
 "use client";
 
 import { X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import useCartStore from "@/features/cart/store/cart.store";
 import { navigationItems } from "@/shared/config/navigation";
 import type { SidebarProps } from "../../types/sidebar.types";
 
 import styles from "./Sidebar.module.css";
 
-export default function Sidebar({
-  isOpen,
-  onClose,
-}: SidebarProps) {
+export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
+  const cartItems = useCartStore((state) => state.items);
 
   const isActiveRoute = (href: string): boolean => {
-  if (pathname === href) {
-    return true;
-  }
+    if (pathname === href) return true;
+    if (href === "/products") return false;
 
-  if (href === "/products") {
-    return false;
-  }
+    const isNestedRoute = pathname.startsWith(`${href}/`);
 
-  const isNestedRoute = pathname.startsWith(`${href}/`);
+    const hasMoreSpecificMatch = navigationItems.some(
+      (item) =>
+        item.href !== href &&
+        item.href.startsWith(`${href}/`) &&
+        (pathname === item.href || pathname.startsWith(`${item.href}/`)),
+    );
 
-  const hasMoreSpecificMatch = navigationItems.some(
-    (item) =>
-      item.href !== href &&
-      item.href.startsWith(`${href}/`) &&
-      (pathname === item.href ||
-        pathname.startsWith(`${item.href}/`))
-  );
-
-  return isNestedRoute && !hasMoreSpecificMatch;
-};
+    return isNestedRoute && !hasMoreSpecificMatch;
+  };
 
   return (
     <aside
@@ -46,13 +38,8 @@ export default function Sidebar({
       aria-hidden={!isOpen && undefined}
     >
       <div className={styles.sidebarHeader}>
-        <Link
-          href="/products"
-          className={styles.logo}
-          onClick={onClose}
-        >
+        <Link href="/products" className={styles.logo} onClick={onClose}>
           <span className={styles.logoTitle}>CHECKOUTFLOW</span>
-
           <span className={styles.logoSubtitle}>
             Checkout Flow Management System
           </span>
@@ -84,13 +71,15 @@ export default function Sidebar({
                   aria-current={isActive ? "page" : undefined}
                   onClick={onClose}
                 >
-                  <Icon
-                    size={20}
-                    strokeWidth={2}
-                    aria-hidden="true"
-                  />
+                  <Icon size={20} strokeWidth={2} aria-hidden="true" />
 
                   <span>{title}</span>
+
+                  {title === "Cart" && cartItems.length > 0 && (
+                    <span className="ml-auto rounded-full bg-red-500 px-2 py-1 text-xs font-semibold text-white">
+                      {cartItems.length}
+                    </span>
+                  )}
                 </Link>
               </li>
             );
@@ -98,7 +87,5 @@ export default function Sidebar({
         </ul>
       </nav>
     </aside>
-
-
   );
 }
