@@ -7,6 +7,7 @@ import { ProductResponseDto } from '@product/dto/product.response';
 import { ProductRepository } from '@product/repositories/product.repository';
 import { ProductDocument } from '@product/schemas/product-schema';
 import { unlink } from 'fs/promises';
+import { join } from 'path';
 
 @Injectable()
 export class ProductService {
@@ -25,7 +26,6 @@ export class ProductService {
           path: `/${UPLOAD_PATHS.PRODUCTS}/${file.filename}`,
         },
       });
-
       return this.toProductResponse(product);
     } catch (error) {
       await unlink(file.path).catch(() => undefined);
@@ -40,8 +40,7 @@ export class ProductService {
   }
 
   async delete(id: string): Promise<ProductResponseDto> {
-    const product: ProductDocument | null =
-      await this.productRepository.findOneAndDelete({ _id: id });
+    const product = await this.productRepository.findOne({ _id: id });
 
     if (!product) {
       throw new AppException(ErrorCode.NOT_FOUND, {
@@ -49,7 +48,23 @@ export class ProductService {
       });
     }
 
+    await this.deleteImage(product.image.path);
+
+    await this.productRepository.findOneAndDelete({ _id: id });
+
     return this.toProductResponse(product);
+  }
+
+  private async deleteImage(path: string): Promise<void> {
+    const imagePath = join(process.cwd(), path.replace(/^[/\\]+/, ''));
+
+    try {
+      await unlink(imagePath);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+        throw error;
+      }
+    }
   }
 
   private toProductResponse(product: ProductDocument): ProductResponseDto {
