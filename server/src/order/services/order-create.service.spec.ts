@@ -12,10 +12,10 @@ import {
   createRepositoryMocks,
   createSessionMock,
 } from '@order/services/mock/order.mock';
-import { OrderService } from './order.service';
+import { OrderCreateService } from '@order/services/order-create.service';
 
-describe('OrderService', () => {
-  let service: OrderService;
+describe('OrderCreateService', () => {
+  let service: OrderCreateService;
   let orderRepository: OrderRepository;
   let productRepository: ProductRepository;
 
@@ -28,7 +28,7 @@ describe('OrderService', () => {
   const createTestingModule = async (): Promise<TestingModule> => {
     return Test.createTestingModule({
       providers: [
-        OrderService,
+        OrderCreateService,
         {
           provide: OrderRepository,
           useValue: mocks.orderRepository,
@@ -50,7 +50,7 @@ describe('OrderService', () => {
 
     const module = await createTestingModule();
 
-    service = module.get<OrderService>(OrderService);
+    service = module.get<OrderCreateService>(OrderCreateService);
     orderRepository = module.get<OrderRepository>(OrderRepository);
     productRepository = module.get<ProductRepository>(ProductRepository);
   });
@@ -77,7 +77,7 @@ describe('OrderService', () => {
             description: productMock.description,
             price: productMock.price,
             stock: productMock.stock,
-            thumbnail: productMock.thumbnail,
+            image: productMock.image,
             quantity: 2,
             subTotal: 200,
           },

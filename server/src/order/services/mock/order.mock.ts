@@ -7,7 +7,11 @@ export const createProductMock = () => ({
   description: 'Apple smartphone',
   price: 100,
   stock: 10,
-  thumbnail: 'iphone.jpg',
+  image: {
+    filename: 'iphone.jpg',
+    originalName: 'iphone.jpg',
+    path: '/uploads/products/iphone.jpg',
+  },
 });
 
 export const createOrderMock = (

@@ -21,6 +21,5 @@ import { ProductModule } from '@product/product.module';
   ],
   controllers: [OrderController],
   providers: [OrderService, OrderRepository, OrderFacade, OrderCreateService],
-  exports: [OrderService, OrderFacade],
 })
 export class OrderModule {}
