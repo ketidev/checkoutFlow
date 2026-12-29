@@ -6,7 +6,6 @@ import {
   IsNumber,
   IsPositive,
   IsString,
-  IsUrl,
   MaxLength,
   Min,
 } from 'class-validator';
@@ -38,13 +37,4 @@ export class CreateProductDto {
   @IsInt()
   @Min(0)
   stock!: number;
-
-  @ApiProperty({
-    description: 'Product thumbnail URL',
-    example: 'https://example.com/product.jpg',
-  })
-  @IsString()
-  @IsNotEmpty()
-  @IsUrl()
-  thumbnail!: string;
 }

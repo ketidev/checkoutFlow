@@ -1,6 +1,20 @@
 import { AbstractDocument } from '@database/abstract.schema';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 
+@Schema({ _id: false })
+export class Image {
+  @Prop({ type: String, required: true })
+  filename!: string;
+
+  @Prop({ type: String, required: true })
+  originalName!: string;
+
+  @Prop({ type: String, required: true })
+  path!: string;
+}
+
+export const ImageSchema = SchemaFactory.createForClass(Image);
+
 @Schema({
   versionKey: false,
   timestamps: true,
@@ -26,8 +40,8 @@ export class ProductDocument extends AbstractDocument {
   })
   stock!: number;
 
-  @Prop({ type: String, required: true, trim: true })
-  thumbnail!: string;
+  @Prop({ type: ImageSchema, required: true })
+  image!: Image;
 }
 
 export const ProductSchema = SchemaFactory.createForClass(ProductDocument);

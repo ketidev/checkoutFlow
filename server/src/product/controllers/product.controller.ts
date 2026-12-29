@@ -1,9 +1,21 @@
 import { ResponseMessage } from '@common/constants/response-message';
 import { ApiResponseDto } from '@common/dto/api-response.dto';
 import { ResponseFactory } from '@common/factories/response.factory';
-import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
+import { uploadConfig } from '@config/multer.config';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import {
   ApiBody,
+  ApiConsumes,
   ApiCreatedResponse,
   ApiExtraModels,
   ApiOkResponse,
@@ -21,7 +33,21 @@ export class ProductController {
   constructor(private readonly productService: ProductService) {}
 
   @Post('create')
-  @ApiBody({ type: CreateProductDto })
+  @UseInterceptors(FileInterceptor('thumbnail', uploadConfig('products')))
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        title: { type: 'string', example: 'iPhone 15 Pro' },
+        description: { type: 'string', example: 'Apple smartphone' },
+        price: { type: 'number', example: 1200 },
+        stock: { type: 'integer', example: 10 },
+        thumbnail: { type: 'string', format: 'binary' },
+      },
+      required: ['title', 'description', 'price', 'stock', 'thumbnail'],
+    },
+  })
   @ApiCreatedResponse({
     schema: {
       allOf: [
@@ -36,8 +62,9 @@ export class ProductController {
   })
   async create(
     @Body() dto: CreateProductDto,
+    @UploadedFile() file: Express.Multer.File,
   ): Promise<ApiResponseDto<ProductResponseDto>> {
-    const product = await this.productService.create(dto);
+    const product = await this.productService.create(dto, file);
 
     return ResponseFactory.success(
       ResponseMessage.CREATED,

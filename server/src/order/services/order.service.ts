@@ -94,7 +94,7 @@ export class OrderService {
 
   private toOrderResponse(
     order: Awaited<ReturnType<OrderRepository['createAndPopulate']>>,
-  ): OrdersResponseDto {
+  ): any {
     return {
       id: order._id.toString(),
       products: order.products.map((item) => ({
@@ -103,7 +103,7 @@ export class OrderService {
         description: item.productId.description,
         price: item.productId.price,
         stock: item.productId.stock,
-        thumbnail: item.productId.thumbnail,
+        thumbnail: item.productId.image.filename,
         quantity: item.quantity,
         subTotal: item.subTotal,
       })),

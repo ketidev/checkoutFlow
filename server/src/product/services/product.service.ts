@@ -1,19 +1,36 @@
 import { AppException } from '@common/errors/app.exception';
 import { ErrorCode } from '@common/errors/error_codes';
 import { Injectable } from '@nestjs/common';
+import { UPLOAD_PATHS } from '@product/constants/upload.constants';
 import { CreateProductDto } from '@product/dto/product.request';
 import { ProductResponseDto } from '@product/dto/product.response';
 import { ProductRepository } from '@product/repositories/product.repository';
 import { ProductDocument } from '@product/schemas/product-schema';
+import { unlink } from 'fs/promises';
 
 @Injectable()
 export class ProductService {
   constructor(private readonly productRepository: ProductRepository) {}
 
-  async create(dto: CreateProductDto): Promise<ProductResponseDto> {
-    const product = await this.productRepository.create(dto);
+  async create(
+    dto: CreateProductDto,
+    file: Express.Multer.File,
+  ): Promise<ProductResponseDto> {
+    try {
+      const product = await this.productRepository.create({
+        ...dto,
+        image: {
+          filename: file.filename,
+          originalName: file.originalname,
+          path: `/${UPLOAD_PATHS.PRODUCTS}/${file.filename}`,
+        },
+      });
 
-    return this.toProductResponse(product);
+      return this.toProductResponse(product);
+    } catch (error) {
+      await unlink(file.path).catch(() => undefined);
+      throw error;
+    }
   }
 
   async findAll(): Promise<ProductResponseDto[]> {
@@ -42,7 +59,7 @@ export class ProductService {
       description: product.description,
       price: product.price,
       stock: product.stock,
-      thumbnail: product.thumbnail,
+      image: product.image,
     };
   }
 }
