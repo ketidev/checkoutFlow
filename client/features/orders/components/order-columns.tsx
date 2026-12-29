@@ -15,12 +15,6 @@ export const orderColumns: TableColumn<Order>[] = [
     label: "Order ID",
     className: "font-medium text-gray-900",
   },
-  // {
-  //   key: "createdAt",
-  //   label: "Order Date",
-  //   render: (value) =>
-  //     value ? new Date(String(value)).toLocaleString() : "—",
-  // },
   {
     key: "total",
     label: "Total",
