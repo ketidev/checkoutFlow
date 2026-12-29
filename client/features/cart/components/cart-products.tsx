@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+import { CartProduct } from "@/features/cart/types/response";
+import ordersFacade from "@/features/orders/facade/order.facade";
+import { OrderRequest } from "@/features/orders/types/request";
 import GenericTable from "@/shared/components/table/GenericTable";
 import DeleteDialog from "@/shared/components/ui/DeleteDialog";
 import useCartStore from "../store/cart.store";
@@ -37,6 +40,23 @@ export default function CartProducts() {
     handleDeleteDialogClose();
   };
 
+  const handleOrder = async (data: CartProduct[]): Promise<void> => {
+    const payload: OrderRequest = {
+      products: data.map((item) => ({
+        productId: item.id,
+        quantity: item.quantity,
+      })),
+    };
+
+    try {
+      const response = await ordersFacade.createOrder(payload);
+
+      console.log("order", response);
+    } catch (error) {
+      console.error("Failed to create order:", error);
+    }
+  };
+
   return (
     <div className="mt-6 space-y-6">
       <h1 className="text-2xl font-semibold text-gray-900">
@@ -64,9 +84,19 @@ export default function CartProducts() {
           <p className="text-lg font-semibold">
             Total: {total.toFixed(2)} ₾
           </p>
+         
         </div>
+        
       )}
 
+      <button
+        type="button"
+        disabled={!items.length}
+        onClick={() => handleOrder(items)}
+        className="h-11 rounded-xl bg-blue-600 px-6 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        Order
+      </button>
       <DeleteDialog
         isOpen={isDeleteDialogOpen}
         onClose={handleDeleteDialogClose}
