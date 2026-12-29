@@ -1,4 +1,5 @@
 import { StatusEnum } from "@/features/orders/types/enums/status.enum";
+import { Image } from "@/shared/types/image";
 import { ApiResponse } from "@/shared/types/response";
 
 export interface OrderedProduct {
@@ -7,11 +8,7 @@ export interface OrderedProduct {
   description: string;
   price: number;
   stock: number;
-  image: {
-    filename: string;
-    originalName: string;
-    path: string;
-  };
+  image: Image;
   quantity: number;
   subTotal: number;
 }

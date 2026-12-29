@@ -1,3 +1,4 @@
+import { Image } from "@/shared/types/image";
 import { ApiResponse } from "@/shared/types/response";
 
 export interface Product {
@@ -6,7 +7,7 @@ export interface Product {
   description: string;
   price: number;
   stock: number;
-  thumbnail: string;
+  image: Image;
 }
 
 export type ProductResponse = ApiResponse<Product>;

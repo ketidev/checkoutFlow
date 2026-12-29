@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 
-export interface TableColumn<T> {
-  key: keyof T;
-  label: string;
-  render?: (value: T[keyof T], row: T) => ReactNode;
-  className?: string;
-}
+export type TableColumn<T> = {
+  [K in keyof T]: {
+    key: K;
+    label: string;
+    render?: (value: T[K], row: T) => ReactNode;
+    className?: string;
+  };
+}[keyof T];
 
 export interface GenericTableProps<T> {
   columns: TableColumn<T>[];

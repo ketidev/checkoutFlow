@@ -34,11 +34,4 @@ export class OrderRepository extends AbstractRepository<OrderDocument> {
 
     return populatedOrder;
   }
-
-  async findAll(): Promise<PopulatedOrder[]> {
-    return this.model
-      .find()
-      .populate<{ products: PopulatedOrder['products'] }>('products.productId')
-      .lean<PopulatedOrder[]>();
-  }
 }

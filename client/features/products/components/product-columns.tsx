@@ -2,17 +2,21 @@ import type { TableColumn } from "@/shared/types/table.types";
 import type { Product } from "../types/response";
 
 export const productColumns: TableColumn<Product>[] = [
-  {
-    key: "thumbnail",
-    label: "Image",
-    render: (value) => (
+{
+  key: "image",
+  label: "Image",
+  render: (value) => {
+    const image = value as Product["image"];
+
+    return (
       <img
-        src={String(value)}
-        alt="Product"
+        src={`${process.env.NEXT_PUBLIC_BACKEND_URL}${image.path}`}
+        alt={image.originalName}
         className="h-12 w-12 rounded-md object-cover"
       />
-    ),
+    );
   },
+},
   {
     key: "title",
     label: "Title",

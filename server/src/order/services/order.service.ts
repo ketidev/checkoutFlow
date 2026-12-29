@@ -1,9 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { CreateOrderRequestDto } from '@order/dto/order.request';
-import type {
-  OrderResponseDto,
-  PopulatedOrder,
-} from '@order/dto/order.response';
+import type { OrderResponseDto } from '@order/dto/order.response';
 import { OrderRepository } from '@order/repositories/order.repository';
 import { OrderCreateService } from '@order/services/order-create.service';
 
@@ -19,9 +16,7 @@ export class OrderService {
   }
 
   async findAll(): Promise<OrderResponseDto[]> {
-    const orders: PopulatedOrder[] = await this.orderRepository.findAll();
-
-    console.log(JSON.stringify(orders, null, 2), 'order list');
+    const orders = await this.orderRepository.find();
 
     return orders.map((order) => this.toOrderResponse(order));
   }
