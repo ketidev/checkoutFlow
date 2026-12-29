@@ -6,7 +6,7 @@ import { Order } from "@/features/orders/types/response";
 import GenericTable from "@/shared/components/table/GenericTable";
 
 export default function OrderList() {
-  const { orders, error, refetch } = useOrders();
+  const { orders, error } = useOrders();
 
   return (
     <div className="mt-6">

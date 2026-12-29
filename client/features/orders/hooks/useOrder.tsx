@@ -42,11 +42,8 @@ export default function useOrders() {
     void fetchOrders();
   }, [fetchOrders]);
 
-  const refetch = fetchOrders;
-
   return {
     orders,
     error,
-    refetch,
   };
 }

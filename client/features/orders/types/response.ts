@@ -1,3 +1,4 @@
+import { StatusEnum } from "@/features/orders/types/enums/status.enum";
 import { ApiResponse } from "@/shared/types/response";
 
 export interface OrderedProduct {
@@ -19,7 +20,7 @@ export interface Order {
   id: string;
   products: OrderedProduct[];
   total: number;
-  status: string;
+  status: StatusEnum;
 }
 
 export type OrderResponse = ApiResponse<Order>;
