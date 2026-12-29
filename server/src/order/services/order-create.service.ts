@@ -4,7 +4,7 @@ import { InjectConnection } from '@nestjs/mongoose';
 import type { CreateOrderRequestDto } from '@order/dto/order.request';
 import type {
   OrderProductInput,
-  OrdersResponseDto,
+  OrderResponseDto,
 } from '@order/dto/order.response';
 import { OrderRepository } from '@order/repositories/order.repository';
 import { ProductRepository } from '@product/repositories/product.repository';
@@ -20,7 +20,7 @@ export class OrderCreateService {
     private readonly connection: Connection,
   ) {}
 
-  async create(dto: CreateOrderRequestDto): Promise<OrdersResponseDto> {
+  async create(dto: CreateOrderRequestDto): Promise<OrderResponseDto> {
     const session = await this.connection.startSession();
 
     try {
@@ -98,7 +98,7 @@ export class OrderCreateService {
 
   private toOrderResponse(
     order: Awaited<ReturnType<OrderRepository['createAndPopulate']>>,
-  ): OrdersResponseDto {
+  ): OrderResponseDto {
     return {
       id: order._id.toString(),
       products: order.products.map((item) => ({
