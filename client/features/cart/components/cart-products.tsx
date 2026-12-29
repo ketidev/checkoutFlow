@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -7,6 +8,7 @@ import ordersFacade from "@/features/orders/facade/order.facade";
 import { OrderRequest } from "@/features/orders/types/request";
 import GenericTable from "@/shared/components/table/GenericTable";
 import DeleteDialog from "@/shared/components/ui/DeleteDialog";
+import { useNotification } from "@/shared/providers/NotificationProvider";
 import useCartStore from "../store/cart.store";
 import { cartColumns } from "./cart-columns";
 
@@ -40,6 +42,7 @@ export default function CartProducts() {
     handleDeleteDialogClose();
   };
 
+  const { notify } = useNotification();
   const handleOrder = async (data: CartProduct[]): Promise<void> => {
     const payload: OrderRequest = {
       products: data.map((item) => ({
@@ -49,11 +52,12 @@ export default function CartProducts() {
     };
 
     try {
-      const response = await ordersFacade.createOrder(payload);
+      await ordersFacade.createOrder(payload);
 
-      console.log("order", response);
-    } catch (error) {
-      console.error("Failed to create order:", error);
+      notify("Ordered successfully!", "success");
+      clearCart();
+    } catch {
+      notify("Failed to place order. Please try again.", "error");
     }
   };
 
@@ -72,31 +76,31 @@ export default function CartProducts() {
       />
 
       {items.length > 0 && (
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="button"
             onClick={clearCart}
-            className="text-red-600 hover:text-red-800"
+            className="text-sm font-medium text-red-500 transition-colors hover:text-red-700"
           >
             Clear cart
           </button>
 
-          <p className="text-lg font-semibold">
-            Total: {total.toFixed(2)} ₾
-          </p>
-         
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <p className="text-lg font-semibold text-gray-900">
+              Total: {total.toFixed(2)} ₾
+            </p>
+
+            <button
+              type="button"
+              onClick={() => handleOrder(items)}
+              className="flex h-11 min-w-32 items-center justify-center rounded-xl bg-blue-600 px-6 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md active:scale-[0.98]"
+            >
+              Order
+            </button>
+          </div>
         </div>
-        
       )}
 
-      <button
-        type="button"
-        disabled={!items.length}
-        onClick={() => handleOrder(items)}
-        className="h-11 rounded-xl bg-blue-600 px-6 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        Order
-      </button>
       <DeleteDialog
         isOpen={isDeleteDialogOpen}
         onClose={handleDeleteDialogClose}
