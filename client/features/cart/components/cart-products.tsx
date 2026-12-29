@@ -14,7 +14,9 @@ export default function CartProducts() {
   const clearCart = useCartStore((state) => state.clearCart);
 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<(typeof items)[number] | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<
+    (typeof items)[number] | null
+  >(null);
 
   const total = items.reduce((sum, item) => sum + item.subTotal, 0);
 
@@ -37,34 +39,32 @@ export default function CartProducts() {
 
   return (
     <div className="mt-6 space-y-6">
-      {items.length === 0 ? (
-        <p className="text-center text-gray-500">
-          Your cart is empty.
-        </p>
-      ) : (
-        <>
-          <GenericTable
-            columns={cartColumns({
-              onUpdateQuantity: updateQuantity,
-              onRemove: handleDeleteClick,
-            })}
-            data={items}
-          />
+      <h1 className="text-2xl font-semibold text-gray-900">
+        Shopping Cart
+      </h1>
 
-          <div className="flex items-center justify-between">
-            <button
-              type="button"
-              onClick={clearCart}
-              className="text-red-600 hover:text-red-800"
-            >
-              Clear cart
-            </button>
+      <GenericTable
+        columns={cartColumns({
+          onUpdateQuantity: updateQuantity,
+          onRemove: handleDeleteClick,
+        })}
+        data={items}
+      />
 
-            <p className="text-lg font-semibold">
-              Total: {total.toFixed(2)} ₾
-            </p>
-          </div>
-        </>
+      {items.length > 0 && (
+        <div className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={clearCart}
+            className="text-red-600 hover:text-red-800"
+          >
+            Clear cart
+          </button>
+
+          <p className="text-lg font-semibold">
+            Total: {total.toFixed(2)} ₾
+          </p>
+        </div>
       )}
 
       <DeleteDialog
