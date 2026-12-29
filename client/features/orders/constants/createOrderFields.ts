@@ -5,7 +5,7 @@ export const createOrderFields: DynamicInputProps[] = [
   {
     mode: "form",
     name: "productId",
-    label: "Product",
+    label: "ProductId",
     placeholder: "Enter product ID",
     required: true,
   },

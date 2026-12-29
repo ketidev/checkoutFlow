@@ -17,7 +17,7 @@ class OrderService {
   }
 
   create(payload: OrderRequest): Promise<OrderResponse> {
-    return this.api.post<OrderResponse>(API_ENDPOINTS.orders.root, payload, {
+    return this.api.post<OrderResponse>(API_ENDPOINTS.orders.create, payload, {
       showGlobalLoading: false,
     });
   }

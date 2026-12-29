@@ -9,8 +9,8 @@ export const navigationItems: NavigationItem[] = [
     icon: Package,
   },
   {
-    title: "Create Product",
-    href: "/products/create",
+    title: "Orders",
+    href: "/orders",
     icon: PlusCircle,
   },
 ];
