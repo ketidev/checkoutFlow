@@ -10,7 +10,7 @@ import {
 } from '@nestjs/swagger';
 import { CreateOrderRequestDto } from '@order/dto/order.request';
 import { OrdersResponseDto } from '@order/dto/order.response';
-import { OrderFacade } from '@order/services/order.facade';
+import { OrderFacade } from '@order/facades/order.facade';
 
 @ApiTags('Orders')
 @Controller('orders')

@@ -24,13 +24,13 @@ import {
 } from '@nestjs/swagger';
 import { CreateProductDto } from '@product/dto/product.request';
 import { ProductResponseDto } from '@product/dto/product.response';
-import { ProductService } from '@product/services/product.service';
+import { ProductFacade } from '@product/facades/product.facade';
 
 @Controller('products')
 @ApiTags('product')
 @ApiExtraModels(ApiResponseDto, ProductResponseDto)
 export class ProductController {
-  constructor(private readonly productService: ProductService) {}
+  constructor(private readonly productFacade: ProductFacade) {}
 
   @Post('create')
   @UseInterceptors(FileInterceptor('thumbnail', uploadConfig('products')))
@@ -64,7 +64,7 @@ export class ProductController {
     @Body() dto: CreateProductDto,
     @UploadedFile() file: Express.Multer.File,
   ): Promise<ApiResponseDto<ProductResponseDto>> {
-    const product = await this.productService.create(dto, file);
+    const product = await this.productFacade.create(dto, file);
 
     return ResponseFactory.success(
       ResponseMessage.CREATED,
@@ -90,7 +90,7 @@ export class ProductController {
     },
   })
   async findAll(): Promise<ApiResponseDto<ProductResponseDto[]>> {
-    const products = await this.productService.findAll();
+    const products = await this.productFacade.findAll();
 
     return ResponseFactory.success(
       ResponseMessage.LIST_RETRIEVED,
@@ -115,7 +115,7 @@ export class ProductController {
   async delete(
     @Param('id') id: string,
   ): Promise<ApiResponseDto<ProductResponseDto>> {
-    const product = await this.productService.delete(id);
+    const product = await this.productFacade.delete(id);
 
     return ResponseFactory.success(
       ResponseMessage.DELETED,
