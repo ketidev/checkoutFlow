@@ -12,9 +12,6 @@ export class ProductDocument extends AbstractDocument {
   @Prop({ type: String, required: true, trim: true })
   description!: string;
 
-  @Prop({ type: String, required: true, trim: true })
-  category!: string;
-
   @Prop({ type: Number, required: true, min: 0.01 })
   price!: number;
 

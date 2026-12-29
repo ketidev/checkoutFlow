@@ -11,9 +11,6 @@ export class ProductResponseDto {
   description!: string;
 
   @ApiProperty()
-  category!: string;
-
-  @ApiProperty()
   price!: number;
 
   @ApiProperty()

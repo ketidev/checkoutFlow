@@ -23,11 +23,6 @@ export const productColumns: TableColumn<Product>[] = [
     label: "Description",
   },
   {
-    key: "category",
-    label: "Category",
-    className: "capitalize",
-  },
-  {
     key: "price",
     label: "Price",
     render: (value) => `$${Number(value).toFixed(2)}`,

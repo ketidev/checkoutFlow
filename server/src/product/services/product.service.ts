@@ -40,7 +40,6 @@ export class ProductService {
       id: product._id.toString(),
       title: product.title,
       description: product.description,
-      category: product.category,
       price: product.price,
       stock: product.stock,
       thumbnail: product.thumbnail,

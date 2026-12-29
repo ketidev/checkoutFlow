@@ -75,7 +75,6 @@ describe('OrderService', () => {
             id: productMock._id.toString(),
             title: productMock.title,
             description: productMock.description,
-            category: productMock.category,
             price: productMock.price,
             stock: productMock.stock,
             thumbnail: productMock.thumbnail,

@@ -19,7 +19,7 @@ class ProductService {
 
   create(payload: ProductRequest): Promise<ProductResponse> {
     return this.api.post<ProductResponse>(
-      API_ENDPOINTS.products.root,
+      API_ENDPOINTS.products.create,
       payload,
       {
         showGlobalLoading: false,

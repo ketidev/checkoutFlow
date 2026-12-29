@@ -101,7 +101,6 @@ export class OrderService {
         id: item.productId._id.toString(),
         title: item.productId.title,
         description: item.productId.description,
-        category: item.productId.category,
         price: item.productId.price,
         stock: item.productId.stock,
         thumbnail: item.productId.thumbnail,
