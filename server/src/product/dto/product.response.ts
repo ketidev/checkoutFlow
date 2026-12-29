@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Image } from '@product/schemas/product-schema';
 
 export class ProductResponseDto {
   @ApiProperty()
@@ -11,14 +12,11 @@ export class ProductResponseDto {
   description!: string;
 
   @ApiProperty()
-  category!: string;
-
-  @ApiProperty()
   price!: number;
 
   @ApiProperty()
   stock!: number;
 
   @ApiProperty()
-  thumbnail!: string;
+  image!: Image;
 }

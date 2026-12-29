@@ -13,7 +13,7 @@ export class OrderedProductDto extends ProductResponseDto {
   subTotal!: number;
 }
 
-export class OrdersResponseDto {
+export class OrderResponseDto {
   @ApiProperty()
   id!: string;
 
