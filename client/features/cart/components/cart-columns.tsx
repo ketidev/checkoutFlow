@@ -1,11 +1,7 @@
+import { CartColumnActions } from "@/features/cart/types/cart.actions";
 import { CartProduct } from "@/features/cart/types/response";
 import type { TableColumn } from "@/shared/types/table.types";
 import { Minus, Plus, Trash2 } from "lucide-react";
-
-interface CartColumnActions {
-  onUpdateQuantity: (productId: string, quantity: number) => void;
-  onRemove: (productId: CartProduct) => void;
-}
 
 export const cartColumns = ({
   onUpdateQuantity,
@@ -63,7 +59,7 @@ export const cartColumns = ({
     key: "subTotal",
     label: "Subtotal",
     className: "font-semibold text-gray-900",
-    render: (value) => `${Number(value).toFixed(2)} ₾`,
+    render: (value) => `${Number(value).toFixed(2)} $`,
   },
   {
     key: "description",

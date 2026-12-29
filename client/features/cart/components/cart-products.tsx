@@ -3,14 +3,15 @@
 
 import { useState } from "react";
 
+import { cartColumns } from "@/features/cart/components/cart-columns";
+import useCartStore from "@/features/cart/store/cart.store";
 import { CartProduct } from "@/features/cart/types/response";
 import ordersFacade from "@/features/orders/facade/order.facade";
 import { OrderRequest } from "@/features/orders/types/request";
 import GenericTable from "@/shared/components/table/GenericTable";
 import DeleteDialog from "@/shared/components/ui/DeleteDialog";
 import { useNotification } from "@/shared/providers/NotificationProvider";
-import useCartStore from "../store/cart.store";
-import { cartColumns } from "./cart-columns";
+
 
 export default function CartProducts() {
   const items = useCartStore((state) => state.items);
@@ -87,7 +88,7 @@ export default function CartProducts() {
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <p className="text-lg font-semibold text-gray-900">
-              Total: {total.toFixed(2)} ₾
+              Total: {total.toFixed(2)} $
             </p>
 
             <button
