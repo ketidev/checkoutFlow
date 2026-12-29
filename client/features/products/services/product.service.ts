@@ -18,9 +18,20 @@ class ProductService {
   }
 
   create(payload: ProductRequest): Promise<ProductResponse> {
+    const formData = new FormData();
+
+    formData.append("title", payload.title);
+    formData.append("description", payload.description);
+    formData.append("price", String(payload.price));
+    formData.append("stock", String(payload.stock));
+
+    if (payload.thumbnail) {
+      formData.append("thumbnail", payload.thumbnail);
+    }
+
     return this.api.post<ProductResponse>(
       API_ENDPOINTS.products.create,
-      payload,
+      formData,
       {
         showGlobalLoading: false,
       },

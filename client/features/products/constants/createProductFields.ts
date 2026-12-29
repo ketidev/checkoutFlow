@@ -32,18 +32,11 @@ export const createProductFields: DynamicInputProps[] = [
     placeholder: "Enter stock quantity",
     required: true,
   },
-  {
-    mode: "form",
-    name: "thumbnail",
-    label: "Thumbnail URL",
-    placeholder: "Enter thumbnail URL",
-    required: true,
-  },
 ];
 export const defaultValues: CreateProductFormValues = {
   title: "",
   description: "",
   price: 0,
   stock: 0,
-  thumbnail: "",
+  thumbnail: null,
 };
