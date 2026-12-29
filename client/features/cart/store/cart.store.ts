@@ -4,10 +4,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import {
-  canAddToCart,
   createCartItem,
   getNextQuantity,
-  incrementCartItem,
 } from "@/features/cart/utils/cart.helpers";
 
 const useCartStore = create<CartState>()(
@@ -20,21 +18,13 @@ const useCartStore = create<CartState>()(
           (item) => item.id === product.id,
         );
 
-        if (!canAddToCart(existingProduct, product)) {
+        if (existingProduct || product.stock <= 0) {
           return false;
         }
 
-        if (existingProduct) {
-          set((state) => ({
-            items: state.items.map((item) =>
-              item.id === product.id ? incrementCartItem(item) : item,
-            ),
-          }));
-        } else {
-          set((state) => ({
-            items: [...state.items, createCartItem(product)],
-          }));
-        }
+        set((state) => ({
+          items: [...state.items, createCartItem(product)],
+        }));
 
         return true;
       },

@@ -16,7 +16,7 @@ export default function OrderList() {
 
       <GenericTable<Order>
         columns={orderColumns}
-        data={orders.data}
+        data={orders.data ?? []}
       />
     </div>
   );

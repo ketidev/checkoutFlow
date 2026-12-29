@@ -4,6 +4,7 @@
 import { useState } from "react";
 
 import { cartColumns } from "@/features/cart/components/cart-columns";
+import { CART_MESSAGES } from "@/features/cart/constants/cart.messages";
 import useCartStore from "@/features/cart/store/cart.store";
 import { CartProduct } from "@/features/cart/types/response";
 import ordersFacade from "@/features/orders/facade/order.facade";
@@ -44,6 +45,7 @@ export default function CartProducts() {
   };
 
   const { notify } = useNotification();
+
   const handleOrder = async (data: CartProduct[]): Promise<void> => {
     const payload: OrderRequest = {
       products: data.map((item) => ({
@@ -53,12 +55,18 @@ export default function CartProducts() {
     };
 
     try {
-      await ordersFacade.createOrder(payload);
+      const response = await ordersFacade.createOrder(payload);
 
-      notify("Ordered successfully!", "success");
+      if (!response.success) {
+        notify(response.message, "error");
+        return;
+      }
+
+      notify(CART_MESSAGES.ordered, "success");
+      clearCart();
       clearCart();
     } catch {
-      notify("Failed to place order. Please try again.", "error");
+      notify(CART_MESSAGES.orderFailed, "error");
     }
   };
 

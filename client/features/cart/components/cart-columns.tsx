@@ -26,7 +26,7 @@ export const cartColumns = ({
   {
     key: "price",
     label: "Price",
-    render: (value) => `${Number(value).toFixed(2)} ₾`,
+    render: (value) => `${Number(value).toFixed(2)} $`,
   },
   {
     key: "quantity",

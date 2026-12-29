@@ -77,7 +77,7 @@ export default function ProductList() {
 
       <GenericTable<Product>
         columns={productColumns}
-        data={products.data}
+        data={products.data ?? []}
         onDelete={handleDeleteClick}
         onCart={handleAddToCart}
       />
