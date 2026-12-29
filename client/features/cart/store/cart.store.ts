@@ -3,6 +3,13 @@ import type { CartState } from "@/features/cart/types/cart.state";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+import {
+  canAddToCart,
+  createCartItem,
+  getNextQuantity,
+  incrementCartItem,
+} from "@/features/cart/utils/cart.helpers";
+
 const useCartStore = create<CartState>()(
   persist(
     (set, get) => ({
@@ -13,38 +20,21 @@ const useCartStore = create<CartState>()(
           (item) => item.id === product.id,
         );
 
-        if (product.stock <= 0) return false;
-
-        if (existingProduct) {
-          if (existingProduct.quantity >= product.stock) {
-            return false;
-          }
-
-          set((state) => ({
-            items: state.items.map((item) =>
-              item.id === product.id
-                ? {
-                    ...item,
-                    quantity: item.quantity + 1,
-                    subTotal: (item.quantity + 1) * item.price,
-                  }
-                : item,
-            ),
-          }));
-
-          return true;
+        if (!canAddToCart(existingProduct, product)) {
+          return false;
         }
 
-        set((state) => ({
-          items: [
-            ...state.items,
-            {
-              ...product,
-              quantity: 1,
-              subTotal: product.price,
-            },
-          ],
-        }));
+        if (existingProduct) {
+          set((state) => ({
+            items: state.items.map((item) =>
+              item.id === product.id ? incrementCartItem(item) : item,
+            ),
+          }));
+        } else {
+          set((state) => ({
+            items: [...state.items, createCartItem(product)],
+          }));
+        }
 
         return true;
       },
@@ -60,7 +50,7 @@ const useCartStore = create<CartState>()(
           items: state.items.map((item) => {
             if (item.id !== productId) return item;
 
-            const nextQuantity = Math.max(1, Math.min(quantity, item.stock));
+            const nextQuantity = getNextQuantity(quantity, item.stock);
 
             return {
               ...item,

@@ -1,6 +1,6 @@
 "use client";
 
-import { DeleteDialogProps } from "@/shared/types/productProps";
+import { DeleteDialogProps } from "@/shared/types/dialogProps";
 
 
 export default function DeleteDialog({

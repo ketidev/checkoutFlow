@@ -1,6 +1,6 @@
 "use client";
 
-import { DialogProps } from "@/shared/types/productProps";
+import { DialogProps } from "@/shared/types/dialogProps";
 import { X } from "lucide-react";
 import { useEffect } from "react";
 
