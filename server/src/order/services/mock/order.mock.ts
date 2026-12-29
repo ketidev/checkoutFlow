@@ -5,10 +5,13 @@ export const createProductMock = () => ({
   _id: new Types.ObjectId(),
   title: 'iPhone 15',
   description: 'Apple smartphone',
-  category: 'smartphones',
   price: 100,
   stock: 10,
-  thumbnail: 'iphone.jpg',
+  image: {
+    filename: 'iphone.jpg',
+    originalName: 'iphone.jpg',
+    path: '/uploads/products/iphone.jpg',
+  },
 });
 
 export const createOrderMock = (

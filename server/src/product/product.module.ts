@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ProductController } from '@product/controllers/product.controller';
+import { ProductFacade } from '@product/facades/product.facade';
 import { ProductRepository } from '@product/repositories/product.repository';
 import {
   ProductDocument,
@@ -15,7 +16,7 @@ import { ProductService } from '@product/services/product.service';
     ]),
   ],
   controllers: [ProductController],
-  providers: [ProductService, ProductRepository],
+  providers: [ProductService, ProductRepository, ProductFacade],
   exports: [ProductRepository],
 })
 export class ProductModule {}
