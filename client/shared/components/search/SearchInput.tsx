@@ -1,9 +1,9 @@
 
 "use client";
 
+import DynamicInput from "@/shared/components/ui/Input";
 import type { SearchInputProps } from "@/shared/types/form/search-input";
 import { Search } from "lucide-react";
-import DynamicInput from "../ui/Input";
 
 export default function SearchInput({
   value,

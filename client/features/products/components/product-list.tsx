@@ -31,6 +31,9 @@ export default function ProductList() {
 
   const { notify } = useNotification();
 
+  const handleAddToCart = (product: Product) => {
+  console.log("Add to cart:", product);
+};
   const handleDeleteConfirm = async () => {
     if (!selectedProduct) return;
 
@@ -58,7 +61,7 @@ export default function ProductList() {
       )}
 
       <GenericTable<Product>
-        columns={productColumns}
+        columns={productColumns(handleAddToCart)}
         data={products.data}
         onDelete={handleDeleteClick}
       />

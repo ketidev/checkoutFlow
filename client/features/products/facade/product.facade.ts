@@ -1,12 +1,12 @@
 import productService from "@/features/products/services/product.service";
 import { ProductRequest } from "@/features/products/types/request";
-import { createErrorResponse } from "@/shared/utils/createErrorResponse";
 import type {
   Product,
   ProductDeleteResponse,
   ProductListResponse,
   ProductResponse,
-} from "../types/response";
+} from "@/features/products/types/response";
+import { createErrorResponse } from "@/shared/utils/createErrorResponse";
 
 const productsFacade = {
   async createProduct(payload: ProductRequest): Promise<ProductResponse> {
