@@ -1,6 +1,5 @@
-import { Package, PlusCircle } from "lucide-react";
-
-import type { NavigationItem } from "@/shared/types/navigation.types";
+import { NavigationItem } from "@/shared/types/navigation.types";
+import { Package, PlusCircle, ShoppingCart } from "lucide-react";
 
 export const navigationItems: NavigationItem[] = [
   {
@@ -12,5 +11,10 @@ export const navigationItems: NavigationItem[] = [
     title: "Orders",
     href: "/orders",
     icon: PlusCircle,
+  },
+  {
+    title: "Cart",
+    href: "/cart",
+    icon: ShoppingCart,
   },
 ];
