@@ -4,7 +4,7 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 
 interface CartColumnActions {
   onUpdateQuantity: (productId: string, quantity: number) => void;
-  onRemove: (productId: string) => void;
+  onRemove: (productId: CartProduct) => void;
 }
 
 export const cartColumns = ({
@@ -72,7 +72,7 @@ export const cartColumns = ({
       <button
         type="button"
         title="Remove from cart"
-        onClick={() => onRemove(row.id)}
+        onClick={() => onRemove(row)}
         className="text-red-600 hover:text-red-800"
       >
         <Trash2 size={18} />

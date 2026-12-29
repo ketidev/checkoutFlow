@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
+
 import GenericTable from "@/shared/components/table/GenericTable";
+import DeleteDialog from "@/shared/components/ui/DeleteDialog";
 import useCartStore from "../store/cart.store";
 import { cartColumns } from "./cart-columns";
 
@@ -10,7 +13,27 @@ export default function CartProducts() {
   const removeFromCart = useCartStore((state) => state.removeFromCart);
   const clearCart = useCartStore((state) => state.clearCart);
 
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<(typeof items)[number] | null>(null);
+
   const total = items.reduce((sum, item) => sum + item.subTotal, 0);
+
+  const handleDeleteClick = (product: (typeof items)[number]) => {
+    setSelectedProduct(product);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const handleDeleteDialogClose = () => {
+    setIsDeleteDialogOpen(false);
+    setSelectedProduct(null);
+  };
+
+  const handleDeleteConfirm = () => {
+    if (!selectedProduct) return;
+
+    removeFromCart(selectedProduct.id);
+    handleDeleteDialogClose();
+  };
 
   return (
     <div className="mt-6 space-y-6">
@@ -23,7 +46,7 @@ export default function CartProducts() {
           <GenericTable
             columns={cartColumns({
               onUpdateQuantity: updateQuantity,
-              onRemove: removeFromCart,
+              onRemove: handleDeleteClick,
             })}
             data={items}
           />
@@ -43,6 +66,14 @@ export default function CartProducts() {
           </div>
         </>
       )}
+
+      <DeleteDialog
+        isOpen={isDeleteDialogOpen}
+        onClose={handleDeleteDialogClose}
+        onConfirm={handleDeleteConfirm}
+        itemName={selectedProduct?.title}
+        isDeleting={false}
+      />
     </div>
   );
 }
