@@ -26,7 +26,7 @@ import { OrderFacade } from '@order/facades/order.facade';
 export class OrderController {
   constructor(private readonly orderFacade: OrderFacade) {}
 
-  @Post()
+  @Post('create')
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({ summary: 'Create order' })
   @ApiBody({ type: CreateOrderRequestDto })

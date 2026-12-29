@@ -6,7 +6,6 @@ const API_ENDPOINTS = {
   },
   orders: {
     root: "/orders",
-    create: "/orders/create",
   },
 } as const;
 
