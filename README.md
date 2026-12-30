@@ -9,3 +9,13 @@ The project is organized into two separate applications:
 - **Server:** NestJS, TypeScript, MongoDB and Mongoose, Jest (Unit Testing).
 
 The backend handles business logic, product and order management and inventory operations, while the frontend provides an interactive shopping experience.
+
+### Deployment
+
+The application is deployed on [Render](https://render.com/).
+
+- **Frontend:** [https://checkout-client.onrender.com/products](https://checkout-client.onrender.com/products)
+- **Backend (Swagger):** [https://checkout-api-e0la.onrender.com/api](https://checkout-api-e0la.onrender.com/api)
+
+- **Frontend Hosting:** Render Web Service.
+- **Backend Hosting:** Render Web Service (Docker).
