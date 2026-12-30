@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 
 const INITIAL_ORDERS: OrderListResponse = {
   data: [],
-  success: false,
+  success: true,
   error: false,
   message: "",
 };
