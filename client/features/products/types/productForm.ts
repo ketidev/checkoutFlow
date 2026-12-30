@@ -3,5 +3,5 @@ export interface CreateProductFormValues {
   description: string;
   price: number;
   stock: number;
-  thumbnail: string;
+  thumbnail: File | null;
 }

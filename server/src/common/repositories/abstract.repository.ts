@@ -61,7 +61,7 @@ export abstract class AbstractRepository<TDocument extends AbstractDocument> {
   }
 
   async find(): Promise<TDocument[]> {
-    return this.model.find().lean<TDocument[]>(true);
+    return this.model.find().sort({ createdAt: -1 }).lean<TDocument[]>(true);
   }
 
   async findOneAndDelete(
