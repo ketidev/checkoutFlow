@@ -20,6 +20,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Checkout Flow",
   description: "Checkout Flow",
+  authors: [{name: "Keti Khetsuriani"}]
 };
 
 export default function RootLayout({
