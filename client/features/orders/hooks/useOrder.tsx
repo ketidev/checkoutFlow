@@ -1,19 +1,19 @@
 "use client";
 
 import orderFacade from "@/features/orders/facade/order.facade";
-import { OrderListResponse } from "@/features/orders/types/response";
+import { OrderState } from "@/features/orders/types/response";
 import { useCallback, useEffect, useState } from "react";
 
-const INITIAL_ORDERS: OrderListResponse = {
+const INITIAL_ORDERS: OrderState = {
   data: [],
-  success: true,
+  success: false,
   error: false,
   message: "",
 };
 
 export default function useOrders() {
   const [orders, setOrders] =
-    useState<OrderListResponse>(INITIAL_ORDERS);
+    useState<OrderState>(INITIAL_ORDERS);
 
   const [error, setError] = useState<string | null>(null);
 

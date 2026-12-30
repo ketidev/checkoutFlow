@@ -25,3 +25,10 @@ export type OrderResponse = ApiResponse<Order>;
 export type OrderListResponse = ApiResponse<Order[]>;
 
 export type OrderDeleteResponse = ApiResponse<null>;
+
+export type OrderState = {
+  data: Order[];
+  success: boolean;
+  error: boolean;
+  message: string;
+};
