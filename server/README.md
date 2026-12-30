@@ -19,15 +19,26 @@ The main goal of this project is to implement a reliable checkout process that h
 - **ts-jest** — TypeScript support for Jest
 - **nestjs-pino** — Structured HTTP request logging
 - **pino-pretty** — Human-readable log formatting
+- **Multer** — Multipart file upload handling
 
 ## Implemented Features
 
 ### Product Management
 
-- Create products.
+- Create products with image uploads.
 - Store product information in MongoDB.
 - Retrieve product information.
 - Manage product stock.
+- Store uploaded product images locally.
+- Serve uploaded images as static files.
+
+### Image Upload
+
+- Implemented product image uploads using multipart/form-data.
+- Integrated Multer with NestJS FileInterceptor.
+- Store uploaded images locally in the server uploads directory.
+- Serve uploaded images through a static file endpoint.
+- Store image metadata, including file path and original filename, with product information.
 
 ### Order Management
 
@@ -188,8 +199,6 @@ When a new order is submitted, the backend performs the following operations:
 If any operation fails, the transaction is rolled back to prevent partial database updates.
 
 ## Data Consistency and Stock Management
-
-The application uses MongoDB's atomic `findOneAndUpdate()` operation to update product stock.
 
 Stock updates include a condition that ensures sufficient inventory is available before reducing the quantity.
 
