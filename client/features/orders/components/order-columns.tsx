@@ -19,7 +19,7 @@ export const orderColumns: TableColumn<Order>[] = [
     key: "total",
     label: "Total",
     className: "font-semibold text-gray-900",
-    render: (value) => `${Number(value).toFixed(2)} ₾`,
+    render: (value) => `${Number(value).toFixed(2)} $`,
   },
   {
     key: "status",
