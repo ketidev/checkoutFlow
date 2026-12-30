@@ -10,4 +10,10 @@ export type ApiResponse<T> =
       error: true;
       message: string;
       data: null;
+    }
+  | {
+      success: false;
+      error: false;
+      message: string;
+      data: T;
     };
